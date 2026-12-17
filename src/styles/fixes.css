@@ -1,0 +1,9 @@
+/* Approved departures from the reference. site.css stays a verbatim copy; keep any others here. */
+
+/* Form message: .fnote is meant to be teal, but `.contact p` turns it pale blue on the white card. */
+.contact .fnote{color:var(--teal)}
+
+/* Reduced motion: show the shield and tick fully drawn, since the animation that draws them is off. */
+@media (prefers-reduced-motion:reduce){
+  .sh-out,.sh-chk{stroke-dashoffset:0}
+}

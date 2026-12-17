@@ -1,109 +1,35 @@
-import React, { useEffect, useRef } from 'react';
-import { SITE_CONTENT } from '../content/site-content';
-import { SecurityShield } from './SecurityShield';
-import { gsap } from '../animations/gsap-setup';
-import { useReducedMotion } from '../hooks/useReducedMotion';
-import { CheckCircle2 } from 'lucide-react';
+import { useRef } from 'react';
+import { useSecurityShield } from '../hooks/useSecurityShield';
 
-export const Compliance: React.FC = () => {
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const checklistRef = useRef<HTMLDivElement | null>(null);
-
-  const prefersReducedMotion = useReducedMotion();
-  const { eyebrow, title, titleAccent, lede, checklist } = SITE_CONTENT.compliance;
-
-  useEffect(() => {
-    if (prefersReducedMotion || typeof window === 'undefined') return;
-
-    const ctx = gsap.context(() => {
-      // Checklist items slide in
-      const items = checklistRef.current?.querySelectorAll('.compliance-item');
-      if (items) {
-        gsap.fromTo(
-          items,
-          { opacity: 0, x: -30 },
-          {
-            opacity: 1,
-            x: 0,
-            stagger: 0.15,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: checklistRef.current,
-              start: 'top 75%',
-              end: 'bottom 60%',
-              scrub: false,
-            },
-          }
-        );
-      }
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, [prefersReducedMotion]);
+export function Compliance() {
+  const shield = useRef<HTMLDivElement>(null);
+  useSecurityShield(shield);
 
   return (
-    <section
-      id="compliance"
-      ref={sectionRef}
-      className="bg-white py-24 sm:py-32 border-b border-line overflow-hidden relative"
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          
-          {/* Left Column: Security Core Animation */}
-          <div className="lg:col-span-5 flex items-center justify-center">
-            <SecurityShield />
+    <section className="sec comp" id="compliance">
+      <div className="wrap comp-grid">
+        <div ref={shield} className="shield" id="shield" aria-hidden="true">
+          <canvas id="shieldCv"></canvas>
+          <div className="pulse"></div><div className="pulse p2"></div><div className="pulse p3"></div>
+          <div className="radar"></div>
+          <div className="core">
+            <svg width="104" height="104" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><path className="sh-out" pathLength="100" d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z" /><path className="sh-chk" pathLength="100" d="M8.5 12l2.5 2.5 4.5-5" /></svg>
+            <span className="core-label">PHI PROTECTED</span>
           </div>
-
-          {/* Right Column: Copy & Checklist */}
-          <div className="lg:col-span-7">
-            <div className="flex items-center gap-3 mb-4">
-              <span className="w-8 h-[2px] bg-teal" />
-              <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-teal">
-                {eyebrow}
-              </span>
-            </div>
-
-            <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-navy leading-[1.18] tracking-[-0.025em]">
-              {title}{' '}
-              <span className="font-serif italic font-normal text-teal">
-                {titleAccent}
-              </span>
-            </h2>
-
-            <p className="mt-4 text-base sm:text-lg text-muted leading-relaxed">
-              {lede}
-            </p>
-
-            {/* Checklist Items */}
-            <div ref={checklistRef} className="mt-8 space-y-4">
-              {checklist.map((item, idx) => (
-                <div
-                  key={idx}
-                  className="compliance-item p-5 rounded-24 bg-paper border border-line hover:border-teal/50 transition-colors flex items-start gap-4"
-                >
-                  <div className="w-8 h-8 rounded-full bg-mist text-teal flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <CheckCircle2 className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h3 className="text-base font-bold text-navy">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1 text-sm text-muted leading-relaxed">
-                      {item.desc}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-6 text-xs text-muted font-mono">
-              Notice: Operations strictly adhere to HIPAA Privacy and Security Rules. [[List only certifications you actually hold before going live]]
-            </div>
+          <span className="orb"><i></i>HIPAA</span><span className="orb"><i></i>BAA</span><span className="orb"><i></i>AES-256</span><span className="orb"><i></i>MFA</span><span className="orb"><i></i>Audit logs</span>
+          <div className="shield-status"><i></i><span id="shStatus">Encryption: AES-256 active</span></div>
+        </div>
+        <div>
+          <span className="eyebrow rv">Security & compliance</span>
+          <h2 className="rv" data-d="1" style={{ marginTop: '16px' }}>Your patients' data, <span className="serif">protected at every step.</span></h2>
+          <div className="clist2">
+            <div className="citem rv-l"><span className="t">✓</span><div><b>HIPAA-compliant operations</b><span>Privacy and Security Rule safeguards, annual workforce training and a signed BAA with every client.</span></div></div>
+            <div className="citem rv-l" data-d="1"><span className="t">✓</span><div><b>Secure delivery center</b><span>Access-controlled floors, no personal devices, USB and printing disabled, monitored sessions.</span></div></div>
+            <div className="citem rv-l" data-d="2"><span className="t">✓</span><div><b>Encryption and least-privilege access</b><span>Data encrypted in transit and at rest, multi-factor authentication, role-based access and full audit trails.</span></div></div>
+            <div className="citem rv-l" data-d="3"><span className="t">✓</span><div><b>24×7 security monitoring</b><span>Systems and user access are monitored around the clock, with documented incident response procedures.</span></div></div>
           </div>
-
         </div>
       </div>
     </section>
   );
-};
+}

@@ -1,177 +1,27 @@
-import React, { useEffect, useRef } from 'react';
-import { SITE_CONTENT } from '../content/site-content';
-import { gsap, ScrollTrigger } from '../animations/gsap-setup';
-import { useReducedMotion } from '../hooks/useReducedMotion';
-import {
-  Activity,
-  Bone,
-  ShieldAlert,
-  Siren,
-  Scan,
-  HeartPulse,
-  Stethoscope,
-  Scissors,
-  ArrowRight,
-} from 'lucide-react';
-
-const iconMap: Record<string, React.ReactNode> = {
-  Activity: <Activity className="w-6 h-6" />,
-  Bone: <Bone className="w-6 h-6" />,
-  ShieldAlert: <ShieldAlert className="w-6 h-6" />,
-  Siren: <Siren className="w-6 h-6" />,
-  Scan: <Scan className="w-6 h-6" />,
-  HeartPulse: <HeartPulse className="w-6 h-6" />,
-  Stethoscope: <Stethoscope className="w-6 h-6" />,
-  Scissors: <Scissors className="w-6 h-6" />,
-};
-
-export const Specialties: React.FC = () => {
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const row1Ref = useRef<HTMLDivElement | null>(null);
-  const row2Ref = useRef<HTMLDivElement | null>(null);
-  const row3Ref = useRef<HTMLDivElement | null>(null);
-
-  const prefersReducedMotion = useReducedMotion();
-  const { specialtiesTicker, specialties } = SITE_CONTENT;
-
-  useEffect(() => {
-    if (prefersReducedMotion || typeof window === 'undefined') return;
-
-    const ctx = gsap.context(() => {
-      // Row 1 moves left
-      gsap.to(row1Ref.current, {
-        x: -120,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: 0.5,
-        },
-      });
-
-      // Row 2 moves right
-      gsap.to(row2Ref.current, {
-        x: 120,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: 0.5,
-        },
-      });
-
-      // Row 3 moves left
-      gsap.to(row3Ref.current, {
-        x: -100,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: 0.5,
-        },
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, [prefersReducedMotion]);
-
+import { HeartWave } from './HeartWave';
+export function Specialties() {
   return (
-    <section
-      id="specialties"
-      ref={sectionRef}
-      className="bg-navy-deep text-white py-24 sm:py-32 relative overflow-hidden"
-    >
-      {/* Background Giant Outlined Text Tickers (Scrubbed in alternating directions) */}
-      <div className="absolute inset-0 flex flex-col justify-around pointer-events-none opacity-[0.07] select-none overflow-hidden">
-        <div
-          ref={row1Ref}
-          className="whitespace-nowrap text-6xl sm:text-7xl lg:text-8xl font-black font-sans tracking-widest uppercase text-transparent stroke-text"
-          style={{ WebkitTextStroke: '1.5px #1BB3B0' }}
-        >
-          {specialtiesTicker[0].join(' · ')} · {specialtiesTicker[0].join(' · ')}
-        </div>
-        <div
-          ref={row2Ref}
-          className="whitespace-nowrap text-6xl sm:text-7xl lg:text-8xl font-black font-sans tracking-widest uppercase text-transparent stroke-text"
-          style={{ WebkitTextStroke: '1.5px #E7F4F4' }}
-        >
-          {specialtiesTicker[1].join(' · ')} · {specialtiesTicker[1].join(' · ')}
-        </div>
-        <div
-          ref={row3Ref}
-          className="whitespace-nowrap text-6xl sm:text-7xl lg:text-8xl font-black font-sans tracking-widest uppercase text-transparent stroke-text"
-          style={{ WebkitTextStroke: '1.5px #1BB3B0' }}
-        >
-          {specialtiesTicker[2].join(' · ')} · {specialtiesTicker[2].join(' · ')}
+    <section className="band" id="specialties">
+      <div className="band-words" aria-hidden="true">
+        <div style={{ top: '6%', left: '-8%' }} data-x="1">CARDIOLOGY · ONCOLOGY · RADIOLOGY</div>
+        <div style={{ top: '40%', left: '-40%' }} data-x="-1">ORTHOPEDICS · EMERGENCY · SURGERY</div>
+        <div style={{ top: '74%', left: '-15%' }} data-x="1">ANESTHESIA · PRIMARY CARE · LAB</div>
+      </div>
+      <div className="wrap">
+        <span className="eyebrow rv">Specialties</span>
+        <h2 className="rv" data-d="1" style={{ marginTop: '16px' }}>Coders matched to your specialty, <span className="serif" style={{ color: '#7FE3DE' }}>not just your volume.</span></h2>
+        <div className="spec-grid">
+          <div className="spec rv"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z" /></svg><b>Cardiology</b><span>Cath lab, EP, echo, interventional</span></div>
+          <div className="spec rv" data-d="1"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M6 3l12 18M10 3l-4 6 4 6M14 9l4 6-4 6" /></svg><b>Orthopedics</b><span>Joint replacement, spine, fractures</span></div>
+          <div className="spec rv" data-d="2"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="3" /><circle cx="12" cy="12" r="8" /></svg><b>Oncology</b><span>Chemotherapy and radiation oncology</span></div>
+          <div className="spec rv" data-d="3"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M12 3v18M3 12h18" /></svg><b>Emergency medicine</b><span>Pro-fee and facility ED levels</span></div>
+          <div className="spec rv"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="12" cy="12" r="4" /></svg><b>Radiology</b><span>Diagnostic and interventional</span></div>
+          <div className="spec rv" data-d="1"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4" /></svg><b>Anesthesia</b><span>Base units, time and modifiers</span></div>
+          <div className="spec rv" data-d="2"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></svg><b>Primary care</b><span>E/M, preventive and chronic care</span></div>
+          <div className="spec rv" data-d="3"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M14.5 4.5l5 5L9 20H4v-5z" /></svg><b>General surgery</b><span>Global periods and bundling</span></div>
         </div>
       </div>
-
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-teal/40 text-teal-bright text-xs font-mono font-bold uppercase tracking-widest mb-4">
-            <span>Specialty-Matched Coders</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight tracking-tight text-balance">
-            Coders matched to your specialty,{' '}
-            <span className="font-serif italic font-normal text-teal-bright">
-              not just your volume.
-            </span>
-          </h2>
-          <p className="mt-4 text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
-            Coding cardiology, orthopedics, or oncology requires deep sub-specialty understanding. We assign coders credentialed in your specific clinical domain.
-          </p>
-        </div>
-
-        {/* 8 Specialty Tiles Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {specialties.map((spec) => (
-            <div
-              key={spec.id}
-              className="group p-6 sm:p-7 rounded-28 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-teal/50 backdrop-blur-sm transition-all duration-300 transform hover:-translate-y-2 hover:shadow-glow-teal flex flex-col justify-between"
-            >
-              <div>
-                <div className="w-12 h-12 rounded-20 bg-teal/20 group-hover:bg-teal border border-teal/30 group-hover:border-teal flex items-center justify-center text-teal-bright group-hover:text-white transition-all duration-300 mb-5">
-                  {iconMap[spec.icon] || <Activity className="w-6 h-6" />}
-                </div>
-
-                <div className="text-[11px] font-mono text-teal-bright uppercase tracking-wider mb-1">
-                  {spec.code}
-                </div>
-
-                <h3 className="text-lg font-bold text-white group-hover:text-teal-bright transition-colors">
-                  {spec.name}
-                </h3>
-
-                <p className="mt-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  {spec.description}
-                </p>
-              </div>
-
-              <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono text-slate-400 group-hover:text-teal-bright transition-colors">
-                <span>Certified Pods</span>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Bottom Specialty Note */}
-        <div className="mt-12 text-center">
-          <p className="text-xs sm:text-sm text-slate-400">
-            Do not see your clinical sub-specialty? We support 30+ domains including Pathology, Pulmonology, and Pediatrics.{' '}
-            <a href="#contact" className="text-teal-bright underline underline-offset-4 hover:text-white font-semibold">
-              Inquire about your specialty →
-            </a>
-          </p>
-        </div>
-
-      </div>
+      <HeartWave />
     </section>
   );
-};
-
+}

@@ -1,356 +1,70 @@
-import React, { useState } from 'react';
-import { SITE_CONTENT } from '../content/site-content';
-import { HeroWaves } from './HeroWaves';
-import {
-  Phone,
-  Mail,
-  Globe,
-  MapPin,
-  Send,
-  CheckCircle2,
-  ShieldCheck,
-} from 'lucide-react';
+import { FormEvent, useState } from 'react';
 
-interface FormState {
-  fullName: string;
-  organization: string;
-  email: string;
-  phone: string;
-  interest: string;
-  message: string;
-}
+const ERROR = 'Please add your name, organization and a valid work email.';
 
-interface FormErrors {
-  fullName?: string;
-  organization?: string;
-  email?: string;
-}
+export function Contact() {
+  const [note, setNote] = useState<{ text: string; error: boolean }>({ text: '', error: false });
 
-export const Contact: React.FC = () => {
-  const [formData, setFormData] = useState<FormState>({
-    fullName: '',
-    organization: '',
-    email: '',
-    phone: '',
-    interest: 'free-audit',
-    message: '',
-  });
-
-  const [errors, setErrors] = useState<FormErrors>({});
-  const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
-  const [submissionFeedback, setSubmissionFeedback] = useState<string | null>(null);
-
-  const { eyebrow, title, titleAccent, lede, direct, interestOptions } = SITE_CONTENT.contact;
-
-  const validate = (): boolean => {
-    const errs: FormErrors = {};
-
-    if (!formData.fullName.trim()) {
-      errs.fullName = 'Please enter your full name.';
-    }
-    if (!formData.organization.trim()) {
-      errs.organization = 'Please provide your practice, clinic, or hospital name.';
-    }
-    if (!formData.email.trim()) {
-      errs.email = 'Please provide your work email address.';
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      errs.email = 'Please provide a valid work email format.';
-    }
-
-    setErrors(errs);
-    return Object.keys(errs).length === 0;
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
+  // Static form: it validates, but never sends anything and never claims to.
+  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-
-    if (!validate()) return;
-
-    // Client-side demonstration handling:
-    setIsSubmitted(true);
-    setSubmissionFeedback(
-      'Thank you! Your consultation request has been captured locally. (Note: Front-end demo mode: no backend form service or Formspree webhook is wired yet, so no external email was dispatched. Connect your production API to finalize).'
-    );
-  };
-
-  const resetForm = () => {
-    setIsSubmitted(false);
-    setSubmissionFeedback(null);
-    setFormData({
-      fullName: '',
-      organization: '',
-      email: '',
-      phone: '',
-      interest: 'free-audit',
-      message: '',
+    const form = e.currentTarget;
+    if (!form.checkValidity()) {
+      setNote({ text: ERROR, error: true });
+      return;
+    }
+    const firstName = String(new FormData(form).get('fullname')).split(' ')[0];
+    setNote({
+      text: `Thank you, ${firstName}. This demo form is not connected yet, so nothing was sent. Please email info@crystalclearone.net.`,
+      error: false,
     });
-    setErrors({});
   };
 
   return (
-    <section
-      id="contact"
-      className="relative bg-gradient-to-b from-[#071F37] via-[#0A2D4D] to-[#0A415C] text-white pt-24 sm:pt-32 pb-16 overflow-hidden"
-    >
-      {/* Decorative radial lighting */}
-      <div className="absolute top-1/3 left-1/4 w-[600px] h-[600px] bg-teal/15 rounded-full blur-[140px] pointer-events-none" />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left Column: Direct Info & Consultation Value */}
-          <div className="lg:col-span-5">
-            <div className="flex items-center gap-3 mb-4">
-              <span className="w-8 h-[2px] bg-teal-bright" />
-              <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-teal-bright">
-                {eyebrow}
-              </span>
-            </div>
-
-            <h2 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold text-white leading-[1.18] tracking-[-0.025em]">
-              {title}{' '}
-              <span className="font-serif italic font-normal text-teal-bright">
-                {titleAccent}
-              </span>
-            </h2>
-
-            <p className="mt-5 text-base sm:text-lg text-slate-200/90 leading-relaxed">
-              {lede}
-            </p>
-
-            {/* Direct Contact Details */}
-            <div className="mt-10 space-y-5">
-              <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-teal-bright flex-shrink-0">
-                  <Phone className="w-5 h-5" />
-                </div>
-                <div>
-                  <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
-                    Phone Direct
-                  </div>
-                  <div className="text-base font-bold text-white font-mono mt-0.5">
-                    {direct.phone}
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-teal-bright flex-shrink-0">
-                  <Mail className="w-5 h-5" />
-                </div>
-                <div>
-                  <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
-                    Confidential Inquiries
-                  </div>
-                  <a
-                    href={`mailto:${direct.email}`}
-                    className="text-base font-bold text-teal-bright hover:underline font-mono mt-0.5 block"
-                  >
-                    {direct.email}
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-teal-bright flex-shrink-0">
-                  <Globe className="w-5 h-5" />
-                </div>
-                <div>
-                  <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
-                    Web Domain
-                  </div>
-                  <div className="text-base font-bold text-white font-mono mt-0.5">
-                    {direct.website}
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-teal-bright flex-shrink-0">
-                  <MapPin className="w-5 h-5" />
-                </div>
-                <div>
-                  <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
-                    Operational Centers
-                  </div>
-                  <div className="text-sm font-semibold text-slate-200 mt-0.5">
-                    {direct.locations}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-10 p-5 rounded-28 bg-white/5 border border-white/10 text-xs text-slate-300 space-y-2">
-              <div className="flex items-center gap-2 text-teal-bright font-bold">
-                <ShieldCheck className="w-4 h-4" />
-                <span>Strict HIPAA Confidentiality</span>
-              </div>
-              <p>
-                All inquiries are protected by standard mutual non-disclosure and healthcare confidentiality standards.
-              </p>
-            </div>
-          </div>
-
-          {/* Right Column: White Form Card "Book a consultation" */}
-          <div className="lg:col-span-7">
-            <div className="rounded-34 bg-white text-navy p-8 sm:p-10 lg:p-12 shadow-2xl border border-line">
-              <div className="flex items-center justify-between pb-6 border-b border-line mb-6">
-                <div>
-                  <h3 className="text-2xl font-extrabold text-navy">Book a Consultation</h3>
-                  <p className="text-xs text-muted mt-1">
-                    Connect with our certified revenue cycle and medical coding directors
-                  </p>
-                </div>
-                <span className="hidden sm:inline-block px-3 py-1 rounded-full bg-mist text-teal text-xs font-mono font-bold">
-                  Complimentary 50 Charts
-                </span>
-              </div>
-
-              {isSubmitted ? (
-                <div className="py-10 text-center space-y-5 animate-in fade-in duration-300">
-                  <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
-                    <CheckCircle2 className="w-10 h-10" />
-                  </div>
-                  <h4 className="text-2xl font-bold text-navy">Request Received!</h4>
-                  <p className="text-sm text-text max-w-md mx-auto leading-relaxed">
-                    {submissionFeedback}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={resetForm}
-                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-navy text-white text-sm font-semibold hover:bg-teal transition-colors"
-                  >
-                    <span>Submit another inquiry</span>
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} noValidate className="space-y-5">
-                  {/* Full Name & Organization */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label className="block text-xs font-mono font-bold uppercase tracking-wider text-text mb-1.5">
-                        Full Name *
-                      </label>
-                      <input
-                        type="text"
-                        value={formData.fullName}
-                        onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                        placeholder="Dr. Jordan Hayes"
-                        className={`w-full px-4 py-3 rounded-20 bg-paper border text-sm text-navy placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-teal ${
-                          errors.fullName ? 'border-rose-500 bg-rose-50' : 'border-line'
-                        }`}
-                      />
-                      {errors.fullName && (
-                        <p className="text-xs text-rose-500 mt-1 font-mono">{errors.fullName}</p>
-                      )}
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-mono font-bold uppercase tracking-wider text-text mb-1.5">
-                        Organization / Practice *
-                      </label>
-                      <input
-                        type="text"
-                        value={formData.organization}
-                        onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
-                        placeholder="Metro Regional Health Clinic"
-                        className={`w-full px-4 py-3 rounded-20 bg-paper border text-sm text-navy placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-teal ${
-                          errors.organization ? 'border-rose-500 bg-rose-50' : 'border-line'
-                        }`}
-                      />
-                      {errors.organization && (
-                        <p className="text-xs text-rose-500 mt-1 font-mono">{errors.organization}</p>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Work Email & Phone */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label className="block text-xs font-mono font-bold uppercase tracking-wider text-text mb-1.5">
-                        Work Email *
-                      </label>
-                      <input
-                        type="email"
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        placeholder="j.hayes@metrohealth.org"
-                        className={`w-full px-4 py-3 rounded-20 bg-paper border text-sm text-navy placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-teal ${
-                          errors.email ? 'border-rose-500 bg-rose-50' : 'border-line'
-                        }`}
-                      />
-                      {errors.email && (
-                        <p className="text-xs text-rose-500 mt-1 font-mono">{errors.email}</p>
-                      )}
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-mono font-bold uppercase tracking-wider text-text mb-1.5">
-                        Phone (Optional)
-                      </label>
-                      <input
-                        type="tel"
-                        value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        placeholder="+1 (555) 019-2834"
-                        className="w-full px-4 py-3 rounded-20 bg-paper border border-line text-sm text-navy placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-teal"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Interest Dropdown */}
-                  <div>
-                    <label className="block text-xs font-mono font-bold uppercase tracking-wider text-text mb-1.5">
-                      I'm interested in *
-                    </label>
-                    <select
-                      value={formData.interest}
-                      onChange={(e) => setFormData({ ...formData, interest: e.target.value })}
-                      className="w-full px-4 py-3 rounded-20 bg-paper border border-line text-sm text-navy focus:outline-none focus:ring-2 focus:ring-teal font-medium"
-                    >
-                      {interestOptions.map((opt) => (
-                        <option key={opt.id} value={opt.id}>
-                          {opt.label}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  {/* Message Field */}
-                  <div>
-                    <label className="block text-xs font-mono font-bold uppercase tracking-wider text-text mb-1.5">
-                      Practice Needs or Chart Volume Details
-                    </label>
-                    <textarea
-                      rows={3}
-                      value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      placeholder="Tell us about your specialties, current EHR, monthly encounter volume, or denial bottlenecks..."
-                      className="w-full px-4 py-3 rounded-20 bg-paper border border-line text-sm text-navy placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-teal resize-none"
-                    />
-                  </div>
-
-                  {/* Submit Button */}
-                  <div>
-                    <button
-                      type="submit"
-                      className="w-full group inline-flex items-center justify-center gap-2.5 py-4 rounded-full bg-teal hover:bg-teal-bright text-white font-semibold text-base shadow-glow-teal transition-all duration-300 transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal"
-                    >
-                      <span>Submit Consultation Request</span>
-                      <Send className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                    </button>
-                    <p className="text-center text-[11px] font-mono text-muted mt-3">
-                      Prompt response guaranteed within 24 business hours · 24×7 support
-                    </p>
-                  </div>
-                </form>
-              )}
-            </div>
+    <section className="contact" id="contact">
+      <div className="wrap cgrid">
+        <div>
+          <span className="eyebrow rv">Let's talk</span>
+          <h2 className="rv" data-d="1" style={{ marginTop: '16px' }}>Let's discuss your <span className="serif" style={{ color: '#7FE3DE' }}>practice needs.</span></h2>
+          <p className="rv" data-d="2" style={{ marginTop: '18px' }}>Request a complimentary revenue cycle consultation and a free 50-chart audit. Our team is available 24×7.</p>
+          <div className="cinfo rv" data-d="3">
+            <div><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" /></svg></i><span>+1 (XXX) XXX-XXXX</span></div>
+            <div><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="M22 6l-10 7L2 6" /></svg></i><span>info@crystalclearone.net</span></div>
+            <div><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20" /></svg></i><span>www.crystalclearone.net</span></div>
+            <div><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" /><circle cx="12" cy="10" r="2.5" /></svg></i><span>United States (Client Services) · India (Delivery Operations)</span></div>
           </div>
         </div>
+        <form id="leadForm" className="rv" data-d="1" noValidate onSubmit={onSubmit}>
+          <h3>Book a consultation</h3>
+          <div className="r2">
+            <label htmlFor="f-name">Full name<input id="f-name" name="fullname" autoComplete="name" placeholder="Dr. Jane Smith" required /></label>
+            <label htmlFor="f-org">Organization<input id="f-org" name="org" placeholder="Hospital, clinic or practice" required /></label>
+          </div>
+          <div className="r2">
+            <label htmlFor="f-email">Work email<input id="f-email" name="email" type="email" autoComplete="email" placeholder="jane@practice.org" required /></label>
+            <label htmlFor="f-phone">Phone (optional)<input id="f-phone" name="phone" type="tel" autoComplete="tel" placeholder="+1 555 000 0000" /></label>
+          </div>
+          <label htmlFor="f-type">I'm interested in
+            <select id="f-type" name="type"><option>Free 50-chart coding audit</option><option>Medical coding</option><option>Medical billing & AR</option><option>Denial management</option><option>Coding audits & QA</option><option>End-to-end revenue cycle management</option></select>
+          </label>
+          <label htmlFor="f-msg">Tell us about your volume or project<textarea id="f-msg" name="message" rows={3} placeholder="e.g. 4,000 outpatient charts a month, orthopedics and radiology"></textarea></label>
+          <button className="btn btn-teal" type="submit" style={{ justifyContent: 'center' }}>Request my consultation <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+          <p className="fnote" id="fnote" role="status" style={note.error ? { color: '#B53B30' } : undefined}>{note.text}</p>
+        </form>
       </div>
-
-      {/* Swoosh Wave Transition at the bottom of Contact */}
-      <HeroWaves fillColor="#FFFFFF" className="mt-8 -mb-1" />
+      <div className="waves" aria-hidden="true">
+        <svg className="back" viewBox="0 0 1440 220" preserveAspectRatio="none">
+          <path d="M0 80 C320 160 520 30 840 110 C1120 180 1320 80 1440 100 L1440 220 L0 220 Z" fill="url(#contactWaveSoft)" />
+          <defs><linearGradient id="contactWaveSoft" x1="0" x2="1"><stop offset="0" stopColor="#0F8B8D" stopOpacity=".25" /><stop offset="1" stopColor="#1BB3B0" stopOpacity=".35" /></linearGradient></defs>
+        </svg>
+        <svg className="back" viewBox="0 0 1440 220" preserveAspectRatio="none">
+          <path d="M0 130 C360 60 620 190 980 120 C1240 70 1380 150 1440 140 L1440 220 L0 220 Z" fill="url(#contactWave)" opacity=".75" />
+          <defs><linearGradient id="contactWave" x1="0" x2="1"><stop offset="0" stopColor="#0F8B8D" stopOpacity=".8" /><stop offset=".5" stopColor="#1BB3B0" stopOpacity=".95" /><stop offset="1" stopColor="#38E8E4" stopOpacity=".85" /></linearGradient></defs>
+        </svg>
+        <svg viewBox="0 0 1440 220" preserveAspectRatio="none">
+          <path d="M0 165 C380 120 720 205 1100 150 C1280 125 1380 165 1440 160 L1440 220 L0 220 Z" fill="#FFFFFF" />
+        </svg>
+      </div>
     </section>
   );
-};
+}

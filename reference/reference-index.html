@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crystal Clear One.net LLC</title>
+<meta name="description" content="Crystal Clear One.net LLC: medical coding, medical billing and revenue cycle management for US hospitals, clinics and physician practices. 98.5% coding accuracy, 24×7 support. Clarity. Innovation. Excellence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: the brand's navy-to-teal swoosh is the thread. It sweeps through the hero, divides sections and moves at its own depth as you scroll. */
+:root{
+  --navy:#0A2D4D;        /* brand navy (logo, headings) */
+  --navy-deep:#061B30;   /* dark sections */
+  --teal:#0F8B8D;        /* brand teal */
+  --teal-bright:#1BB3B0; /* swoosh highlight */
+  --mist:#E7F4F4;        /* teal tint */
+  --paper:#F6F9FB;
+  --white:#FFFFFF;
+  --text:#22384D;
+  --muted:#5A6B7B;
+  --line:#DCE6EC;
+  --gold:#F2B544;        /* small warm accent for ratings / live dots */
+  --font-display:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
+  --font-body:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
+  --font-serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --wrap:1220px;
+  --r:20px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--text);font-family:var(--font-body);font-size:17.5px;line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg,canvas{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--font-display);color:var(--navy);line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(2.1rem,4.4vw,3.5rem);font-weight:800}
+h3{font-size:1.25rem;font-weight:700;letter-spacing:-.015em}
+.serif{font-family:var(--font-serif);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--teal)}
+p{max-width:64ch}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:.8rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}
+.eyebrow::before{content:"";width:34px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--teal),var(--teal-bright))}
+.lede{font-size:1.15rem;color:var(--muted);line-height:1.75}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-family:var(--font-body);font-weight:700;font-size:.98rem;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s,background .3s,border-color .3s;white-space:nowrap}
+.btn svg{transition:transform .3s var(--ease)}
+.btn:hover svg{transform:translateX(4px)}
+.btn-teal{background:linear-gradient(135deg,var(--teal),#0B7477);color:#fff;box-shadow:0 14px 30px -12px rgba(15,139,141,.75)}
+.btn-teal:hover{transform:translateY(-2px);box-shadow:0 20px 36px -12px rgba(15,139,141,.85)}
+.btn-line{border-color:rgba(255,255,255,.45);color:#fff}
+.btn-line:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:#0D3A63;transform:translateY(-2px)}
+.btn-ghost{border-color:var(--line);color:var(--navy);background:#fff}
+.btn-ghost:hover{border-color:var(--teal)}
+:focus-visible{outline:3px solid var(--teal-bright);outline-offset:3px;border-radius:8px}
+
+/* ---------- progress + nav ---------- */
+.progress{position:fixed;top:0;left:0;right:0;height:3px;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--navy),var(--teal),var(--teal-bright));z-index:70}
+.nav{position:fixed;inset:0 0 auto;z-index:60;padding:20px 0;transition:background .35s,box-shadow .35s,padding .35s}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-text{display:flex;flex-direction:column;line-height:1.05}
+.brand-text b{font-weight:800;font-size:1.02rem;letter-spacing:.04em;color:#fff;transition:color .35s}
+.brand-text small{font-size:.66rem;font-weight:700;letter-spacing:.2em;color:#9FD9D7;transition:color .35s}
+.nav-links{display:flex;gap:30px;list-style:none;font-weight:600;font-size:.94rem}
+.nav-links a{text-decoration:none;color:#D5E3EE;position:relative;transition:color .3s}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--teal-bright);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav .btn{padding:11px 20px;font-size:.9rem}
+.nav.scrolled{background:rgba(255,255,255,.9);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 1px 0 var(--line),0 10px 30px -20px rgba(10,45,77,.25);padding:11px 0}
+.nav.scrolled .brand-text b{color:var(--navy)}
+.nav.scrolled .brand-text small{color:var(--teal)}
+.nav.scrolled .nav-links a{color:var(--text)}
+.menu-btn{display:none;background:none;border:0;color:#fff;cursor:pointer;padding:6px}
+.nav.scrolled .menu-btn{color:var(--navy)}
+@media (max-width:1020px){
+  .nav-links{display:none;position:absolute;top:calc(100% + 6px);left:16px;right:16px;flex-direction:column;gap:0;background:#fff;border-radius:18px;padding:8px;box-shadow:0 30px 60px -30px rgba(10,45,77,.45)}
+  .nav-links.open{display:flex}
+  .nav-links a{display:block;padding:13px 16px;color:var(--text)!important}
+  .menu-btn{display:block}
+  .nav .btn{display:none}
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:radial-gradient(900px 600px at 78% 30%,rgba(27,179,176,.22),transparent 60%),linear-gradient(160deg,#071F37 0%,var(--navy) 55%,#0B3A5C 100%);color:#fff;padding:160px 0 230px;overflow:hidden;isolation:isolate}
+#particles{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.6;pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:50px;align-items:center;position:relative}
+.hero .eyebrow{color:#7FD8D4}
+.hero h1{color:#fff;font-size:clamp(2.6rem,5.4vw,4.6rem);font-weight:800;margin:22px 0 24px;letter-spacing:-.035em}
+.hero h1 .serif{color:#6FE0DB;font-size:1.08em}
+.hero .lede{color:#BCD0DF;margin-bottom:36px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero-trust{display:flex;align-items:center;gap:18px;margin-top:44px;flex-wrap:wrap}
+.avatars{display:flex}
+.avatars span{width:42px;height:42px;border-radius:50%;border:2px solid var(--navy);margin-left:-10px;display:grid;place-items:center;font-size:.72rem;font-weight:800;color:var(--navy);background:var(--mist)}
+.avatars span:first-child{margin-left:0;background:#BFE8E6}
+.avatars span:nth-child(2){background:#D7EEF8}
+.avatars span:nth-child(3){background:#FFE7B8}
+.hero-trust p{font-size:.92rem;color:#BCD0DF;line-height:1.5}
+.hero-trust b{color:#fff}
+.load{animation:rise 1s var(--ease) both}
+.l1{animation-delay:.1s}.l2{animation-delay:.22s}.l3{animation-delay:.34s}.l4{animation-delay:.46s}.l5{animation-delay:.6s}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+
+.collage{position:relative;height:560px}
+.arch{position:absolute;right:30px;top:0;width:330px;height:430px;border-radius:200px 200px 28px 28px;overflow:hidden;box-shadow:0 50px 90px -40px rgba(0,0,0,.65);border:6px solid rgba(255,255,255,.08);animation:reveal 1.4s var(--ease) .2s both}
+.arch img{width:100%;height:116%;object-fit:cover;object-position:50% 20%}
+.arch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(6,27,48,.55))}
+.round{position:absolute;left:10px;bottom:30px;width:190px;height:190px;border-radius:50%;overflow:hidden;border:6px solid var(--navy);box-shadow:0 30px 60px -30px rgba(0,0,0,.7);animation:reveal 1.4s var(--ease) .45s both}
+.round img{width:100%;height:116%;object-fit:cover;object-position:50% 15%}
+@keyframes reveal{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+.ring-deco{position:absolute;right:-30px;top:-40px;width:420px;height:420px;border-radius:50%;border:1.5px dashed rgba(127,216,212,.35);animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.glass{position:absolute;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:16px;padding:14px 16px;color:#fff;box-shadow:0 24px 50px -24px rgba(0,0,0,.6);will-change:transform}
+.glass small{display:block;font-size:.7rem;font-weight:600;color:#A9D8E0;letter-spacing:.06em;text-transform:uppercase}
+.glass b{font-family:var(--font-mono);font-size:.98rem;font-weight:600}
+.g-white{background:#fff;color:var(--navy);border-color:#fff}
+.g-white small{color:var(--muted)}
+.g1{left:40px;top:40px}
+.g2{right:-6px;top:225px}
+.g3{left:180px;bottom:-4px}
+.g4{left:0;top:200px;padding:12px 14px}
+.mini-ecg{width:150px;height:40px;margin-top:4px}
+.check{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--teal-bright);color:#fff;font-size:.7rem;margin-right:6px;vertical-align:-3px}
+.waves{position:absolute;left:0;right:0;bottom:-2px;height:240px;pointer-events:none;z-index:1}
+.waves svg{position:absolute;bottom:0;left:0;width:100%;max-width:none;height:100%}
+.waves svg.back{height:calc(100% + 40px);bottom:-40px}
+.contact .waves{z-index:0}
+@media (max-width:980px){.hero-grid{grid-template-columns:1fr}.collage{height:520px;max-width:520px;margin:0 auto;width:100%}.hero{padding:130px 0 200px}}
+@media (max-width:520px){.arch{width:250px;height:330px;right:0}.round{width:140px;height:140px;bottom:90px}.g2{right:0}.g3{left:110px;bottom:40px}.ring-deco{display:none}.collage{height:470px}}
+
+/* ---------- logos / code band ---------- */
+.codes-band{padding:34px 0 30px;background:#fff;position:relative;z-index:2}
+.codes-band p{text-align:center;margin:0 auto 18px;font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.marquee{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.mtrack{display:flex;gap:18px;width:max-content;animation:slide 40s linear infinite}
+.marquee:hover .mtrack{animation-play-state:paused}
+.mtrack span{font-family:var(--font-mono);font-weight:600;font-size:.92rem;color:var(--navy);padding:10px 18px;border:1px solid var(--line);border-radius:999px;background:var(--paper);white-space:nowrap}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- reveal ---------- */
+.js .rv{opacity:0;transform:translateY(46px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv-l{opacity:0;transform:translateX(-50px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.js .rv-l.in{opacity:1;transform:none}
+.js .rv-s{opacity:0;transform:scale(.92);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.js .rv-s.in{opacity:1;transform:none}
+.js [data-d="1"]{transition-delay:.1s}.js [data-d="2"]{transition-delay:.2s}.js [data-d="3"]{transition-delay:.3s}.js [data-d="4"]{transition-delay:.4s}
+
+section{position:relative}
+.sec{padding:130px 0}
+.head{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:end;margin-bottom:64px}
+.head h2{margin-top:16px}
+@media (max-width:880px){.head{grid-template-columns:1fr;gap:20px}}
+
+/* ---------- statement scrub ---------- */
+.statement{padding:150px 0 120px;background:#fff}
+.statement p{max-width:none;font-size:clamp(1.9rem,4vw,3.3rem);line-height:1.25;font-weight:700;letter-spacing:-.025em;color:var(--navy)}
+.statement .w{opacity:.14;transition:opacity .25s}
+.statement .w.on{opacity:1}
+.statement .w.hl{color:var(--teal)}
+.statement .sig{margin-top:40px;display:flex;align-items:center;gap:14px;font-size:.95rem;color:var(--muted)}
+.statement .sig i{width:46px;height:2px;background:var(--teal)}
+
+/* ---------- stats on wave band ---------- */
+.stats-band{position:relative;background:linear-gradient(120deg,var(--navy) 0%,#0C4766 60%,var(--teal) 130%);color:#fff;padding:100px 0;overflow:hidden}
+.stats-band .swoosh{position:absolute;inset:-30% -10%;pointer-events:none;opacity:.5}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.stat{padding:10px 30px;border-left:1px solid rgba(255,255,255,.16)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{display:block;font-size:clamp(2.6rem,4.6vw,3.8rem);font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1.05}
+.stat b em{font-style:normal;color:#7FE3DE;font-size:.55em;margin-left:2px}
+.stat p{color:#BED3E0;font-size:.95rem;margin-top:8px}
+@media (max-width:880px){.stats{grid-template-columns:1fr 1fr;gap:34px 0}.stat:nth-child(3){border-left:0;padding-left:0}}
+
+/* ---------- stacking service cards ---------- */
+.services{background:var(--paper)}
+.stack{display:grid;gap:34px}
+.scard{position:sticky;top:110px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;background:#fff;border-radius:30px;padding:clamp(28px,4vw,52px);box-shadow:0 0 0 1px var(--line),0 40px 80px -50px rgba(10,45,77,.45);transform-origin:50% 0;will-change:transform;min-height:420px}
+.scard:nth-child(2){top:130px}.scard:nth-child(3){top:150px}.scard:nth-child(4){top:170px}.scard:nth-child(5){top:190px}.scard:nth-child(6){top:210px}
+.scard.dark{background:linear-gradient(150deg,var(--navy),#0B3E61);color:#C9DAE6}
+.scard.dark h3{color:#fff}
+.scard.dark .num{color:#7FE3DE}
+.scard .num{font-family:var(--font-mono);font-size:.82rem;color:var(--teal);font-weight:600}
+.scard h3{font-size:clamp(1.6rem,2.6vw,2.2rem);margin:12px 0 14px;font-weight:800}
+.scard p{color:inherit;opacity:.9}
+.scard:not(.dark) p{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{font-family:var(--font-mono);font-size:.76rem;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--mist);color:var(--navy)}
+.scard.dark .chips span{background:rgba(255,255,255,.08);color:#D8E8F2}
+.scard ul{list-style:none;display:grid;gap:10px;margin-top:20px}
+.scard li{display:flex;gap:12px;align-items:baseline}
+.scard li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--teal);transform:translateY(-1px)}
+/* service visuals */
+.vis{border-radius:22px;background:var(--paper);border:1px solid var(--line);padding:22px;display:grid;gap:10px;font-size:.88rem}
+.scard.dark .vis{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1)}
+.vrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:#fff;box-shadow:0 1px 0 var(--line)}
+.scard.dark .vrow{background:rgba(255,255,255,.06);box-shadow:none;color:#DCE8F0}
+.vrow code{font-family:var(--font-mono);font-weight:600;color:var(--teal)}
+.scard.dark .vrow code{color:#7FE3DE}
+.pill{font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--mist);color:var(--teal)}
+.pill.ok{background:#E3F6EC;color:#1E8A55}
+.pill.warn{background:#FFF1D6;color:#A86A00}
+.pill.bad{background:#FDE6E4;color:#B53B30}
+.vhead{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:.74rem;color:var(--muted);padding:0 4px 4px}
+.scard.dark .vhead{color:#9FB7C8}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.flow span{padding:10px 12px;border-radius:12px;background:#fff;box-shadow:0 1px 0 var(--line);font-weight:700;font-size:.8rem;color:var(--navy)}
+.flow i{flex:1;min-width:14px;height:2px;background:linear-gradient(90deg,var(--teal),var(--teal-bright))}
+.bars{display:flex;align-items:flex-end;gap:10px;height:130px;padding:6px 4px 0}
+.bars div{flex:1;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--teal-bright),var(--teal));position:relative}
+.bars div span{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-family:var(--font-mono);font-size:.68rem;color:var(--muted)}
+.bars-x{display:flex;gap:10px;font-family:var(--font-mono);font-size:.68rem;color:var(--muted);padding:0 4px}
+.bars-x span{flex:1;text-align:center}
+@media (max-width:900px){.scard{grid-template-columns:1fr;position:relative;top:auto!important;min-height:0}}
+
+/* ---------- specialties band ---------- */
+.band{background:var(--navy-deep);color:#fff;padding:140px 0;overflow:hidden}
+.band .eyebrow{color:#7FD8D4}
+.band h2{color:#fff;max-width:18ch}
+.band-words{position:absolute;inset:0;pointer-events:none}
+.band-words div{position:absolute;white-space:nowrap;font-weight:800;font-size:clamp(5rem,12vw,10.5rem);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px rgba(127,216,212,.16);will-change:transform}
+.spec-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:60px;position:relative}
+.spec{padding:26px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);transition:background .4s,border-color .4s,transform .4s var(--ease)}
+.spec:hover{background:rgba(15,139,141,.18);border-color:rgba(127,216,212,.5);transform:translateY(-4px)}
+.spec svg{margin-bottom:16px;color:#7FE3DE}
+.spec b{display:block;font-size:1.08rem;margin-bottom:4px}
+.spec span{font-size:.88rem;color:#9FB7C8}
+@media (max-width:980px){.spec-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.spec-grid{grid-template-columns:1fr}}
+
+/* ---------- process sticky ---------- */
+.process{background:#fff}
+.proc{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:start}
+.proc-side{position:sticky;top:130px}
+.meter{margin-top:40px;height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:calc(var(--p,0)*100%);background:linear-gradient(90deg,var(--navy),var(--teal),var(--teal-bright))}
+.proc-now{margin-top:16px;font-family:var(--font-mono);font-size:.86rem;color:var(--muted)}
+.big-n{font-size:7rem;font-weight:800;line-height:1;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--teal);margin-top:30px;font-variant-numeric:tabular-nums}
+.steps{display:grid;gap:26px;position:relative;padding-left:52px}
+.steps::before{content:"";position:absolute;left:19px;top:14px;bottom:14px;width:2px;background:var(--line)}
+.steps .rail-fill{position:absolute;left:19px;top:14px;width:2px;height:calc(var(--p,0)*(100% - 28px));background:linear-gradient(var(--teal),var(--teal-bright))}
+.step{position:relative;padding:32px;border-radius:22px;background:var(--paper);border:1px solid var(--line);transition:all .5s var(--ease)}
+.step::before{content:attr(data-n);position:absolute;left:-52px;top:30px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid var(--line);font-family:var(--font-mono);font-size:.8rem;font-weight:600;color:var(--muted);transition:all .5s var(--ease)}
+.step.active{background:#fff;border-color:var(--teal);box-shadow:0 30px 60px -38px rgba(15,139,141,.7);transform:translateX(8px)}
+.step.active::before{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 0 0 6px var(--mist)}
+.step h3{margin-bottom:8px}
+.step p{color:var(--muted);font-size:.97rem}
+.step .meta{margin-top:14px;font-family:var(--font-mono);font-size:.76rem;color:var(--teal)}
+@media (max-width:900px){.proc{grid-template-columns:1fr;gap:40px}.proc-side{position:static}.big-n{display:none}}
+
+/* ---------- 3D dashboard ---------- */
+.dash-sec{background:linear-gradient(180deg,#fff,var(--mist));padding:130px 0 150px;overflow:hidden}
+.dash-stage{perspective:1600px;margin-top:20px}
+.dash{transform-origin:50% 0;transform:rotateX(var(--rx,24deg)) scale(var(--sc,.9));transition:transform .1s linear;background:#fff;border-radius:26px;box-shadow:0 0 0 1px var(--line),0 70px 120px -60px rgba(10,45,77,.55);overflow:hidden;will-change:transform}
+.dash-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;border-bottom:1px solid var(--line);background:var(--paper)}
+.dots{display:flex;gap:6px}.dots i{width:11px;height:11px;border-radius:50%;background:#F4B8B3}.dots i:nth-child(2){background:#F6D79A}.dots i:nth-child(3){background:#A9DCC4}
+.dash-top span{font-family:var(--font-mono);font-size:.78rem;color:var(--muted)}
+.dash-body{display:grid;grid-template-columns:200px 1fr;min-height:420px}
+.dash-nav{border-right:1px solid var(--line);padding:22px 16px;display:grid;gap:6px;align-content:start;font-size:.88rem;font-weight:600;color:var(--muted)}
+.dash-nav span{padding:9px 12px;border-radius:10px}
+.dash-nav span.on{background:var(--mist);color:var(--teal)}
+.dash-main{padding:24px;display:grid;gap:18px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpi{padding:16px;border-radius:16px;border:1px solid var(--line)}
+.kpi small{font-size:.76rem;color:var(--muted);font-weight:600}
+.kpi b{display:block;font-size:1.6rem;font-weight:800;color:var(--navy);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kpi em{font-style:normal;font-size:.74rem;font-weight:700;color:#1E8A55}
+.kpi em.dn{color:#1E8A55}
+.dash-row{display:grid;grid-template-columns:1.5fr 1fr;gap:14px}
+.panel{border:1px solid var(--line);border-radius:16px;padding:16px}
+.panel h4{font-size:.88rem;margin-bottom:10px;color:var(--navy)}
+.panel svg{width:100%;height:150px}
+.donut-wrap{display:flex;align-items:center;gap:18px}
+.donut-wrap svg{width:120px;height:120px;flex:none}
+.legend{display:grid;gap:8px;font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;vertical-align:0}
+.dash-note{text-align:center;margin-top:22px;font-size:.84rem;color:var(--muted)}
+@media (max-width:900px){.dash-body{grid-template-columns:1fr}.dash-nav{display:none}.kpis{grid-template-columns:1fr 1fr}.dash-row{grid-template-columns:1fr}}
+
+/* ---------- coding demo ---------- */
+.demo{background:var(--paper)}
+.board{display:grid;grid-template-columns:1.15fr .85fr;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 50px 100px -60px rgba(10,45,77,.5)}
+.note{padding:36px;border-right:1px solid var(--line)}
+.bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:20px;font-family:var(--font-mono);font-size:.76rem;color:var(--muted)}
+.note-text{font-size:1.02rem;line-height:1.95;color:var(--text)}
+.hl{border-radius:5px;padding:1px 3px;transition:background .5s,box-shadow .5s}
+.hl.on{background:rgba(15,139,141,.14);box-shadow:inset 0 -2px 0 var(--teal)}
+.hl.on.warn{background:rgba(242,181,68,.22);box-shadow:inset 0 -2px 0 #D99A1E}
+.disc{margin-top:18px;font-size:.82rem;color:var(--muted)}
+.codes{padding:36px;background:linear-gradient(160deg,var(--navy),#0B3E61);color:#fff;display:flex;flex-direction:column}
+.codes h3{color:#fff;font-size:1.02rem;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center}
+.clist{display:grid;gap:10px;align-content:start;flex:1}
+.ci{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);opacity:.16;transform:translateX(18px);transition:opacity .5s,transform .5s var(--ease),border-color .5s}
+.ci.on{opacity:1;transform:none;border-color:rgba(127,227,222,.4)}
+.ci code{font-family:var(--font-mono);font-weight:600;color:#7FE3DE;min-width:70px}
+.ci span{font-size:.85rem;color:#D3E2EC;line-height:1.35}
+.ci em{font-style:normal;font-family:var(--font-mono);font-size:.7rem;padding:3px 8px;border-radius:999px;background:rgba(27,179,176,.25);color:#C9F7F4;white-space:nowrap}
+.ci.flag code{color:#F7C66B}.ci.flag em{background:rgba(242,181,68,.22);color:#FFE6B5}
+.cfoot{margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:.84rem;color:#A9C2D3}
+.replay{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.22);padding:9px 16px;border-radius:999px;font:600 .85rem var(--font-body);cursor:pointer}
+.replay:hover{background:rgba(255,255,255,.18)}
+@media (max-width:900px){.board{grid-template-columns:1fr}.note{border-right:0;border-bottom:1px solid var(--line)}}
+
+/* ---------- coverage rail ---------- */
+.rail{background:var(--navy-deep);color:#fff}
+.rail-pin{height:330vh;position:relative}
+.rail-sticky{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.rail-sticky::before{content:"";position:absolute;width:700px;height:700px;border-radius:50%;right:-200px;top:-200px;background:radial-gradient(circle,rgba(27,179,176,.18),transparent 65%);pointer-events:none}
+.rail-head{display:grid;grid-template-columns:1.1fr .9fr;align-items:end;gap:40px;margin-bottom:40px}
+.rail-head h2{font-size:clamp(2rem,3.4vw,2.9rem)}
+@media (max-width:900px){.rail-head{grid-template-columns:1fr}}
+.rail-head .eyebrow{color:#7FD8D4}
+.rail-head h2{color:#fff;max-width:17ch;margin-top:16px}
+.rail-head p{color:#A9C2D3;max-width:44ch}
+.track{display:flex;gap:24px;padding-left:max(clamp(18px,4vw,44px),calc((100vw - var(--wrap))/2 + 44px));will-change:transform}
+.aic{flex:0 0 min(390px,84vw);min-height:340px;border-radius:26px;padding:30px;background:linear-gradient(165deg,#0F3456,#0A2742);border:1px solid rgba(255,255,255,.09);display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden;transition:transform .5s var(--ease),border-color .5s}
+.aic:hover{transform:translateY(-8px);border-color:rgba(127,227,222,.4)}
+.aic .n{font-family:var(--font-mono);font-size:.78rem;color:#7FE3DE}
+.aic h3{color:#fff;font-size:1.5rem;font-weight:800}
+.aic p{color:#B0C5D4;font-size:.96rem}
+.aic ul{list-style:none;display:grid;gap:9px;margin-top:auto;font-size:.9rem;color:#DCE8F0}
+.aic li{display:flex;gap:10px;align-items:baseline}
+.aic li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--teal-bright);flex:none;transform:translateY(-2px)}
+.aic.accent{background:linear-gradient(160deg,var(--teal),#0A6D70)}
+.aic.accent p,.aic.accent .n{color:#E4FFFD}
+.aic.accent li::before{background:#fff}
+.aic .ico{width:54px;height:54px;border-radius:16px;background:rgba(127,227,222,.12);display:grid;place-items:center;color:#7FE3DE}
+.aic.accent .ico{background:rgba(255,255,255,.18);color:#fff}
+.rbar{margin-top:44px;height:3px;border-radius:3px;background:rgba(255,255,255,.1)}
+.rbar i{display:block;height:100%;width:calc(var(--rp,0)*100%);border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--teal-bright))}
+@media (max-width:900px),(prefers-reduced-motion:reduce){
+  .rail-pin{height:auto}.rail-sticky{position:static;height:auto;padding:110px 0}
+  .track{flex-direction:column;padding:0 clamp(18px,4vw,44px);transform:none!important}
+  .aic{flex:none;min-height:0}.rbar{display:none}
+}
+
+/* ---------- why ---------- */
+.why-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.why{background:#fff;border-radius:22px;padding:30px 24px;border:1px solid var(--line);text-align:left;transition:transform .45s var(--ease),box-shadow .45s}
+.why:hover{transform:translateY(-8px);box-shadow:0 30px 60px -40px rgba(10,45,77,.5)}
+.why .ico{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--mist),#fff);border:1px solid var(--line);display:grid;place-items:center;color:var(--teal);margin-bottom:20px}
+.why b{display:block;font-size:1.06rem;color:var(--navy);margin-bottom:8px}
+.why span{font-size:.92rem;color:var(--muted);line-height:1.6}
+@media (max-width:1080px){.why-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:700px){.why-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:440px){.why-grid{grid-template-columns:1fr}}
+
+/* ---------- compliance ---------- */
+.comp{background:#fff}
+.comp-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.shield{position:relative;aspect-ratio:1;max-width:480px;width:100%;margin:0 auto 30px}
+#shieldCv{position:absolute;inset:0;width:100%;height:100%}
+.pulse{position:absolute;inset:32%;border-radius:50%;border:2px solid var(--teal-bright);opacity:0;animation:pulse 3.6s ease-out infinite}
+.pulse.p2{animation-delay:1.2s}.pulse.p3{animation-delay:2.4s}
+@keyframes pulse{0%{transform:scale(.85);opacity:.75}100%{transform:scale(2.5);opacity:0}}
+.radar{position:absolute;inset:6%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0deg,transparent 290deg,rgba(27,179,176,.38) 360deg);-webkit-mask:radial-gradient(circle,transparent 34%,#000 35%,#000 69%,transparent 70%);mask:radial-gradient(circle,transparent 34%,#000 35%,#000 69%,transparent 70%);animation:spin 4.5s linear infinite}
+.core{position:absolute;inset:31%;z-index:5;border-radius:34px;background:linear-gradient(150deg,var(--navy),var(--teal));display:grid;place-items:center;align-content:center;gap:4px;overflow:hidden;box-shadow:0 0 0 10px rgba(27,179,176,.12),0 40px 80px -30px rgba(10,45,77,.65);animation:breathe 3.6s ease-in-out infinite}
+.core::after{content:"";position:absolute;inset:-60%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.35) 50%,transparent 58%);animation:shine 4s ease-in-out infinite}
+.core-label{font-family:var(--font-mono);font-size:.66rem;font-weight:600;letter-spacing:.14em;color:#BFF5F1}
+@keyframes breathe{50%{box-shadow:0 0 0 20px rgba(27,179,176,.07),0 40px 80px -30px rgba(10,45,77,.65)}}
+@keyframes shine{0%{transform:translateX(-55%)}55%,100%{transform:translateX(55%)}}
+.sh-out{stroke-dasharray:100;stroke-dashoffset:100;animation:drawOut 5s ease-in-out infinite}
+.sh-chk{stroke-dasharray:100;stroke-dashoffset:100;stroke-width:2;animation:drawChk 5s ease-in-out infinite}
+@keyframes drawOut{0%{stroke-dashoffset:100}30%,88%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}
+@keyframes drawChk{0%,28%{stroke-dashoffset:100}42%,88%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}
+.orb{position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;background:#fff;box-shadow:0 12px 30px -12px rgba(10,45,77,.4),0 0 0 1px var(--line);font-family:var(--font-mono);font-size:.78rem;font-weight:600;color:var(--navy);white-space:nowrap;will-change:transform;transition:background .4s,color .4s,box-shadow .4s}
+.orb i{width:8px;height:8px;border-radius:50%;background:var(--teal-bright)}
+.orb.lit{background:var(--teal);color:#fff;box-shadow:0 0 0 7px rgba(27,179,176,.18),0 18px 40px -12px rgba(15,139,141,.9)}
+.orb.lit i{background:#fff}
+.shield-status{position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);z-index:7;display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:var(--navy);color:#fff;font-family:var(--font-mono);font-size:.78rem;white-space:nowrap;box-shadow:0 20px 40px -20px rgba(10,45,77,.7)}
+.shield-status i{width:8px;height:8px;border-radius:50%;background:#3DDC97;box-shadow:0 0 0 0 rgba(61,220,151,.6);animation:ping 1.6s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(61,220,151,0)}100%{box-shadow:0 0 0 0 rgba(61,220,151,0)}}
+#shStatus{transition:opacity .3s}
+.clist2{display:grid;gap:14px;margin-top:30px}
+.citem{display:grid;grid-template-columns:auto 1fr;gap:16px;padding:20px 22px;border-radius:18px;background:var(--paper);border:1px solid var(--line)}
+.citem .t{width:32px;height:32px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.85rem}
+.citem b{display:block;color:var(--navy)}
+.citem span{font-size:.93rem;color:var(--muted)}
+@media (max-width:900px){.comp-grid{grid-template-columns:1fr}}
+
+/* ---------- engagement ---------- */
+.eng-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.plan{border-radius:26px;padding:36px;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.plan.pop{background:linear-gradient(160deg,var(--navy),#0B3E61);color:#C9DAE6;border-color:transparent;transform:translateY(-16px);box-shadow:0 50px 90px -50px rgba(10,45,77,.7)}
+.plan.pop h3{color:#fff}
+.plan .tag{align-self:flex-start;font-size:.74rem;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--mist);color:var(--teal)}
+.plan.pop .tag{background:var(--teal);color:#fff}
+.plan h3{font-size:1.6rem;font-weight:800}
+.plan p{color:var(--muted);font-size:.96rem}
+.plan.pop p{color:#B0C5D4}
+.plan ul{list-style:none;display:grid;gap:11px;font-size:.95rem;margin:6px 0 10px}
+.plan li{display:flex;gap:10px}
+.plan li::before{content:"✓";color:var(--teal);font-weight:800}
+.plan.pop li::before{color:#7FE3DE}
+.plan .btn{margin-top:auto;justify-content:center}
+@media (max-width:900px){.eng-grid{grid-template-columns:1fr}.plan.pop{transform:none}}
+
+/* ---------- global presence ---------- */
+.globe{background:var(--navy-deep);color:#fff;padding:120px 0;overflow:hidden}
+.globe .eyebrow{color:#7FD8D4}
+.globe h2{color:#fff}
+.loc-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:30px;align-items:center;margin-top:60px}
+.loc{padding:34px;border-radius:26px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.loc small{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7FD8D4}
+.loc h3{color:#fff;font-size:1.6rem;margin:8px 0 6px}
+.loc p{color:#A9C2D3;font-size:.95rem}
+.clock{margin-top:20px;font-family:var(--font-mono);font-size:2.2rem;font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
+.clock span{font-size:.85rem;color:#7FD8D4;margin-left:8px}
+.link-line{width:150px;height:60px}
+@media (max-width:900px){.loc-grid{grid-template-columns:1fr}.link-line{display:none}}
+
+/* ---------- faq ---------- */
+.faq{max-width:880px;margin:0 auto;display:grid;gap:12px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:4px 26px;transition:border-color .3s,box-shadow .3s}
+.faq details[open]{border-color:var(--teal);box-shadow:0 24px 50px -40px rgba(15,139,141,.6)}
+.faq summary{cursor:pointer;list-style:none;padding:20px 0;font-weight:700;color:var(--navy);display:flex;justify-content:space-between;gap:20px;align-items:center;font-size:1.04rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;background:var(--mist);color:var(--teal);display:grid;place-items:center;font-size:1.3rem;transition:transform .35s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 22px;color:var(--muted)}
+.ehr-list{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0 0 22px;margin-top:-8px}
+.ehr-list li{font-family:var(--font-mono);font-size:.82rem;font-weight:600;padding:7px 14px;border-radius:999px;background:var(--mist);color:var(--navy)}
+
+/* ---------- contact ---------- */
+.contact{background:linear-gradient(150deg,var(--navy) 0%,#0B3E61 60%,#0C5A6B 100%);color:#fff;padding:130px 0 250px;overflow:hidden}
+.contact .eyebrow{color:#7FD8D4}
+.contact h2{color:#fff}
+.contact p{color:#BCD0DF}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:64px;position:relative;z-index:1}
+.cinfo{display:grid;gap:16px;margin-top:36px}
+.cinfo div{display:flex;gap:14px;align-items:center;font-weight:600}
+.cinfo i{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.08);display:grid;place-items:center;color:#7FE3DE;font-style:normal}
+form{background:#fff;color:var(--text);border-radius:26px;padding:36px;display:grid;gap:16px;box-shadow:0 50px 100px -50px rgba(0,0,0,.6)}
+form h3{font-size:1.3rem}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-size:.85rem;font-weight:700;display:grid;gap:7px;color:var(--navy)}
+input,select,textarea{font:inherit;font-size:.96rem;font-weight:500;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--text);width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px var(--mist)}
+.fnote{font-size:.88rem;font-weight:600;color:var(--teal);min-height:1.2em}
+
+@media (max-width:900px){.cgrid{grid-template-columns:1fr}}
+@media (max-width:480px){.r2{grid-template-columns:1fr}}
+
+footer{background:#fff;padding:70px 0 34px;font-size:.93rem;color:var(--muted)}
+.fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;margin-bottom:44px}
+.fgrid h4{font-size:.95rem;margin-bottom:14px}
+.fgrid ul{list-style:none;display:grid;gap:9px}
+.fgrid a{text-decoration:none}
+.fgrid a:hover{color:var(--teal)}
+footer .brand-text b{color:var(--navy)}
+footer .brand-text small{color:var(--teal)}
+.tagline{font-family:var(--font-serif);font-style:italic;font-size:1.2rem;color:var(--navy);margin:14px 0 18px}
+.social{display:flex;gap:10px}
+.social a{width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;text-decoration:none;font-weight:800;font-size:.8rem;transition:background .3s,transform .3s}
+.social a:hover{background:var(--teal);transform:translateY(-3px)}
+.legal{border-top:1px solid var(--line);padding-top:24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.82rem}
+.legal p{max-width:84ch}
+@media (max-width:880px){.fgrid{grid-template-columns:1fr 1fr}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv,.js .rv-l,.js .rv-s{opacity:1;transform:none}
+  .statement .w{opacity:1}
+  .dash{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<!-- Logo mark (recreated from brand sheet; replace with original vector when available) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lgNavy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A2D4D"/><stop offset="1" stop-color="#0D4A6B"/></linearGradient>
+    <linearGradient id="lgTeal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0F8B8D"/><stop offset="1" stop-color="#1BB3B0"/></linearGradient>
+    <symbol id="cc1" viewBox="0 0 120 60">
+      <path d="M33 10a20 20 0 1 0 0 40" fill="none" stroke="url(#lgNavy)" stroke-width="11" stroke-linecap="round"/>
+      <path d="M66 10a20 20 0 1 0 0 40" fill="none" stroke="url(#lgNavy)" stroke-width="11" stroke-linecap="round"/>
+      <path d="M86 16l14-9v46" fill="none" stroke="url(#lgTeal)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M6 44c26-4 56-16 108-30-40 18-70 30-96 34z" fill="url(#lgTeal)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="Crystal Clear One.net LLC home">
+      <svg width="62" height="31" aria-hidden="true" style="background:#fff;border-radius:9px;padding:3px 5px;box-sizing:content-box"><use href="#cc1"/></svg>
+      <span class="brand-text"><b>CRYSTAL CLEAR</b><small>1.LLC</small></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#reporting">Reporting</a></li>
+      <li><a href="#coverage">Coverage</a></li>
+      <li><a href="#compliance">Compliance</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a href="#contact" class="btn btn-teal">Book a Consultation <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero">
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div class="hero-copy" data-speed="0.12">
+      <span class="eyebrow load l1">Healthcare revenue solutions for US providers</span>
+      <h1 class="load l2">Simplify your medical coding &amp; billing, <span class="serif">with clarity.</span></h1>
+      <p class="lede load l3">Professional, reliable and cost-efficient revenue cycle support for hospitals, clinics and physician practices. Certified coders, a two-level quality process and 24×7 support mean your claims go out clean and your team gets time back.</p>
+      <div class="hero-ctas load l4">
+        <a href="#contact" class="btn btn-teal">Book a Consultation <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#services" class="btn btn-line">Our Services</a>
+      </div>
+      <div class="hero-trust load l5">
+        <div class="avatars" aria-hidden="true"><span>CPC</span><span>CCS</span><span>CRC</span></div>
+        <p><b>98.5% coding accuracy · 24×7 support</b><br>US client services · India delivery operations</p>
+      </div>
+    </div>
+
+    <div class="collage" aria-hidden="true">
+      <div class="ring-deco"></div>
+      <div class="arch" data-speed="-0.06"><img src="/images/doctor-male.jpg" alt=""></div>
+      <div class="round" data-speed="0.1"><img src="/images/doctor-female.jpg" alt=""></div>
+      <div class="glass g1" data-speed="0.22" data-mouse="20"><small>ICD-10-CM</small><b>E11.22 · N18.31</b></div>
+      <div class="glass g-white g2" data-speed="-0.18" data-mouse="-26"><small>Claim status</small><b><span class="check">✓</span>Clean claim</b></div>
+      <div class="glass g3" data-speed="0.3" data-mouse="16"><small>Turnaround</small><b>&lt; 24 hours</b></div>
+      <div class="glass g4" data-speed="-0.1" data-mouse="-12"><small>Patient vitals · live</small><canvas class="mini-ecg" id="ecg" width="150" height="40"></canvas></div>
+    </div>
+  </div>
+
+  <div class="waves" aria-hidden="true">
+    <svg class="back" viewBox="0 0 1440 240" preserveAspectRatio="none" data-speed="0.18" data-par="wave">
+      <path d="M0 150 C 300 60, 620 210, 960 120 S 1300 40, 1440 90 L1440 240 L0 240Z" fill="#0F8B8D" opacity=".35"/>
+    </svg>
+    <svg class="back" viewBox="0 0 1440 240" preserveAspectRatio="none" data-speed="0.09" data-par="wave">
+      <path d="M0 170 C 360 100, 700 230, 1040 150 S 1340 110, 1440 130 L1440 240 L0 240Z" fill="url(#heroWave)"/>
+      <defs><linearGradient id="heroWave" x1="0" x2="1"><stop offset="0" stop-color="#0F8B8D"/><stop offset="1" stop-color="#1BB3B0"/></linearGradient></defs>
+    </svg>
+    <svg viewBox="0 0 1440 240" preserveAspectRatio="none">
+      <path d="M0 205 C 400 150, 760 245, 1100 190 S 1360 175, 1440 185 L1440 240 L0 240Z" fill="#FFFFFF"/>
+    </svg>
+  </div>
+</section>
+
+<div class="codes-band">
+  <p>Code sets &amp; standards our coders work with every day</p>
+  <div class="marquee" aria-label="Code sets and standards">
+    <div class="mtrack">
+      <span>ICD-10-CM</span><span>ICD-10-PCS</span><span>CPT®</span><span>HCPCS Level II</span><span>E/M 2027 Guidelines</span><span>MS-DRG</span><span>APR-DRG</span><span>CMS-HCC V28</span><span>NCCI Edits</span><span>Modifiers</span><span>CARC / RARC</span><span>Epic · eClinicalWorks · Allscripts</span>
+      <span>ICD-10-CM</span><span>ICD-10-PCS</span><span>CPT®</span><span>HCPCS Level II</span><span>E/M 2027 Guidelines</span><span>MS-DRG</span><span>APR-DRG</span><span>CMS-HCC V28</span><span>NCCI Edits</span><span>Modifiers</span><span>CARC / RARC</span><span>Epic · eClinicalWorks · Allscripts</span>
+    </div>
+  </div>
+</div>
+
+<!-- ================= STATEMENT (scroll-scrubbed words) ================= -->
+<section class="statement">
+  <div class="wrap">
+    <span class="eyebrow" style="margin-bottom:30px">Why we exist</span>
+    <p id="scrub" style="margin-top:26px">Every patient chart tells a story. Our job is to make sure the claim tells the *same* *story*, accurately, compliantly and on time, so your physicians can focus on *care* and your revenue stays *clear*.</p>
+    <div class="sig"><i></i>Crystal Clear One.net LLC · Clarity. Innovation. Excellence.</div>
+  </div>
+</section>
+
+<!-- ================= STATS ================= -->
+<section class="stats-band">
+  <svg class="swoosh" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true" data-speed="-0.15">
+    <path d="M-50 420 C 300 300, 700 520, 1100 330 S 1450 200, 1500 240" stroke="#1BB3B0" stroke-width="80" fill="none" opacity=".25"/>
+    <path d="M-50 500 C 380 400, 760 580, 1150 420 S 1450 320, 1500 340" stroke="#FFFFFF" stroke-width="2" fill="none" opacity=".25"/>
+  </svg>
+  <div class="wrap stats">
+    <div class="stat rv"><b><span data-count="98.5" data-dec="1">98.5</span><em>%</em></b><p>Coding accuracy, verified through two-level QA audits</p></div>
+    <div class="stat rv" data-d="1"><b><span data-count="24">24</span><em>hr</em></b><p>Standard turnaround for outpatient charts</p></div>
+    <div class="stat rv" data-d="2"><b><span data-count="30">30</span><em>+</em></b><p>Specialties supported by certified coders</p></div>
+    <div class="stat rv" data-d="3"><b><span data-count="24">24</span><em>×7</em></b><p>Support for your team, every day of the year</p></div>
+  </div>
+</section>
+
+<!-- ================= SERVICES (stacking cards) ================= -->
+<section class="sec services" id="services">
+  <div class="wrap">
+    <div class="head">
+      <div class="rv"><span class="eyebrow">Our healthcare services</span><h2>End-to-end revenue cycle support, <span class="serif">built around your practice.</span></h2></div>
+      <p class="lede rv" data-d="1">Start with one service or hand us the whole cycle. Every engagement follows official ICD-10 guidelines, AMA CPT rules, CMS policy and your payers' requirements.</p>
+    </div>
+    <div class="stack" id="stack">
+      <article class="scard">
+        <div>
+          <span class="num">01 / MEDICAL CODING</span>
+          <h3>Medical coding</h3>
+          <p>Accurate ICD-10-CM, ICD-10-PCS, CPT and HCPCS coding for inpatient, outpatient, emergency and professional services, with E/M leveling and specialty expertise.</p>
+          <ul><li>Inpatient DRG assignment with CC/MCC capture</li><li>E/M leveling by medical decision making or time</li><li>E/M 2027 guidelines applied for professional services</li></ul>
+          <div class="chips"><span>ICD-10-CM</span><span>CPT®</span><span>HCPCS</span><span>E/M 2027</span><span>MS-DRG</span></div>
+        </div>
+        <div class="vis">
+          <div class="vhead"><span>ENCOUNTER #A-20417</span><span>Coded · QA passed · 98.5%</span></div>
+          <div class="vrow"><span>Type 2 diabetes with diabetic CKD</span><code>E11.22</code></div>
+          <div class="vrow"><span>Chronic kidney disease, stage 3a</span><code>N18.31</code></div>
+          <div class="vrow"><span>Hypertensive CKD</span><code>I12.9</code></div>
+          <div class="vrow"><span>Office visit, established, moderate MDM</span><code>99214</code></div>
+        </div>
+      </article>
+
+      <article class="scard dark">
+        <div>
+          <span class="num">02 / MEDICAL BILLING</span>
+          <h3>Medical billing</h3>
+          <p>Charge entry, claim scrubbing and submission, payment posting and reconciliation, handled by a team that knows US payer rules.</p>
+          <ul><li>Charge entry and claim scrubbing before submission</li><li>Electronic claims to Medicare, Medicaid and commercial payers</li><li>ERA/EOB payment posting and reconciliation</li></ul>
+        </div>
+        <div class="vis">
+          <div class="vhead"><span>CLAIM LIFECYCLE</span><span>Avg. 2 days to submit</span></div>
+          <div class="flow"><span style="background:#123D5F;color:#fff;box-shadow:none">Charge</span><i></i><span style="background:#123D5F;color:#fff;box-shadow:none">Scrub</span><i></i><span style="background:#123D5F;color:#fff;box-shadow:none">Submit</span><i></i><span style="background:var(--teal);color:#fff;box-shadow:none">Paid</span></div>
+          <div class="vrow"><span>Claim #CL-88412 · Medicare</span><span class="pill ok">Accepted</span></div>
+          <div class="vrow"><span>Claim #CL-88413 · BCBS</span><span class="pill ok">Paid</span></div>
+          <div class="vrow"><span>Claim #CL-88414 · Aetna</span><span class="pill warn">In review</span></div>
+        </div>
+      </article>
+
+      <article class="scard">
+        <div>
+          <span class="num">03 / DENIAL MANAGEMENT</span>
+          <h3>Denial management</h3>
+          <p>We analyze every coding-related denial, correct and resubmit claims, draft appeals and fix the root cause so the same denial does not come back.</p>
+          <ul><li>Root-cause analysis by CARC/RARC code</li><li>Corrected claims and appeal letters</li><li>Monthly prevention report for your team</li></ul>
+        </div>
+        <div class="vis">
+          <div class="vhead"><span>TOP DENIAL REASONS · SAMPLE</span><span>Last 90 days</span></div>
+          <div class="vrow"><span>CO-16 · Missing information</span><span class="pill bad">Fix at intake</span></div>
+          <div class="vrow"><span>CO-97 · Bundled service</span><span class="pill warn">NCCI review</span></div>
+          <div class="vrow"><span>CO-11 · Dx inconsistent with procedure</span><span class="pill warn">Coder education</span></div>
+          <div class="vrow"><span>CO-197 · Prior auth absent</span><span class="pill">Workflow fix</span></div>
+        </div>
+      </article>
+
+      <article class="scard dark">
+        <div>
+          <span class="num">04 / ACCOUNTS RECEIVABLE</span>
+          <h3>Accounts receivable (AR)</h3>
+          <p>Outstanding claims tracked and followed up with insurers, prioritized by value and age, so cash comes in faster and less of it ages out.</p>
+          <ul><li>Aging buckets worked by dollar value</li><li>Payer follow-up by phone and portal</li><li>Underpayment identification</li></ul>
+        </div>
+        <div class="vis">
+          <div class="vhead"><span>AR AGING · SAMPLE PRACTICE</span><span>% of balance</span></div>
+          <div class="bars" style="margin-top:14px"><div style="height:92%"><span>48%</span></div><div style="height:52%"><span>24%</span></div><div style="height:30%"><span>14%</span></div><div style="height:18%"><span>8%</span></div><div style="height:12%"><span>6%</span></div></div>
+          <div class="bars-x" style="color:#9FB7C8"><span>0–30</span><span>31–60</span><span>61–90</span><span>91–120</span><span>120+</span></div>
+        </div>
+      </article>
+
+      <article class="scard">
+        <div>
+          <span class="num">05 / CODING AUDITS &amp; QA</span>
+          <h3>Coding audits &amp; QA</h3>
+          <p>Independent pre-bill and retrospective audits, accuracy scoring by coder and specialty, and documentation feedback your providers can act on.</p>
+          <ul><li>Pre-bill and retrospective audits</li><li>Risk adjustment (CMS-HCC V28) reviews</li><li>Provider documentation education</li></ul>
+          <div class="chips"><span>CDI</span><span>HCC V28</span><span>RADV-ready</span></div>
+        </div>
+        <div class="vis">
+          <div class="vhead"><span>AUDIT SCORECARD · SAMPLE</span><span>Batch 42</span></div>
+          <div class="vrow"><span>Diagnosis coding accuracy</span><span class="pill ok">98.5%</span></div>
+          <div class="vrow"><span>Procedure coding accuracy</span><span class="pill ok">98.5%</span></div>
+          <div class="vrow"><span>Charts within 24-hour turnaround</span><span class="pill ok">100%</span></div>
+          <div class="vrow"><span>Documentation queries raised</span><code>14</code></div>
+        </div>
+      </article>
+
+      <article class="scard dark">
+        <div>
+          <span class="num">06 / REVENUE CYCLE MANAGEMENT</span>
+          <h3>End-to-end revenue cycle management</h3>
+          <p>One accountable partner across coding, billing, AR and reporting, with dashboards that show exactly where every dollar stands.</p>
+          <ul><li>Eligibility to final payment, end to end</li><li>Initial denial rate held at 1.8%</li><li>Monthly review with your leadership</li></ul>
+        </div>
+        <div class="vis">
+          <div class="vhead"><span>RCM SNAPSHOT · SAMPLE</span><span>This month</span></div>
+          <div class="vrow"><span>Clean-claim rate</span><code>98.2%</code></div>
+          <div class="vrow"><span>Days in AR</span><code>34</code></div>
+          <div class="vrow"><span>Initial denial rate</span><code>1.8%</code></div>
+          <div class="vrow"><span>Coding accuracy</span><code>98.5%</code></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SPECIALTIES ================= -->
+<section class="band" id="specialties">
+  <div class="band-words" aria-hidden="true">
+    <div style="top:6%;left:-8%" data-x="1">CARDIOLOGY · ONCOLOGY · RADIOLOGY</div>
+    <div style="top:40%;left:-40%" data-x="-1">ORTHOPEDICS · EMERGENCY · SURGERY</div>
+    <div style="top:74%;left:-15%" data-x="1">ANESTHESIA · PRIMARY CARE · LAB</div>
+  </div>
+  <div class="wrap">
+    <span class="eyebrow rv">Specialties</span>
+    <h2 class="rv" data-d="1" style="margin-top:16px">Coders matched to your specialty, <span class="serif" style="color:#7FE3DE">not just your volume.</span></h2>
+    <div class="spec-grid">
+      <div class="spec rv"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg><b>Cardiology</b><span>Cath lab, EP, echo, interventional</span></div>
+      <div class="spec rv" data-d="1"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3l12 18M10 3l-4 6 4 6M14 9l4 6-4 6"/></svg><b>Orthopedics</b><span>Joint replacement, spine, fractures</span></div>
+      <div class="spec rv" data-d="2"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/></svg><b>Oncology</b><span>Chemotherapy and radiation oncology</span></div>
+      <div class="spec rv" data-d="3"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M3 12h18"/></svg><b>Emergency medicine</b><span>Pro-fee and facility ED levels</span></div>
+      <div class="spec rv"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="4"/></svg><b>Radiology</b><span>Diagnostic and interventional</span></div>
+      <div class="spec rv" data-d="1"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4"/></svg><b>Anesthesia</b><span>Base units, time and modifiers</span></div>
+      <div class="spec rv" data-d="2"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><b>Primary care</b><span>E/M, preventive and chronic care</span></div>
+      <div class="spec rv" data-d="3"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.5 4.5l5 5L9 20H4v-5z"/></svg><b>General surgery</b><span>Global periods and bundling</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="sec process" id="process">
+  <div class="wrap proc">
+    <div class="proc-side">
+      <span class="eyebrow">How we work</span>
+      <h2 style="margin-top:16px">From patient chart to <span class="serif">clean claim</span> in five steps.</h2>
+      <p class="lede" style="margin-top:22px">Every chart is coded by a certified coder matched to its specialty, and a senior auditor checks every batch before it goes back to you.</p>
+      <div class="big-n" id="bigN">01</div>
+      <div class="meter"><i></i></div>
+      <div class="proc-now" id="procNow">Step 1 of 5 · Secure intake</div>
+    </div>
+    <div class="steps" id="steps">
+      <span class="rail-fill"></span>
+      <div class="step active" data-n="01" data-name="Secure intake"><h3>Secure intake</h3><p>We connect to your EHR or document system through VPN, SFTP or read-only access under a signed Business Associate Agreement. No PHI ever touches personal devices.</p><div class="meta">IMS · eClinicalWorks · Epic · Allscripts · MD Office Manager · Practice Fusion</div></div>
+      <div class="step" data-n="02" data-name="Chart abstraction"><h3>Specialty routing &amp; chart abstraction</h3><p>Each chart goes to a coder who knows the specialty. They abstract diagnoses and procedures and note missing details such as laterality, acuity or stage.</p><div class="meta">Specialty-matched coders · documentation gap checks</div></div>
+      <div class="step" data-n="03" data-name="Code assignment"><h3>Code assignment &amp; validation</h3><p>Codes are assigned and checked against official guidelines, E/M 2027 rules, NCCI edits and payer policy. Physician queries go out when the record is unclear.</p><div class="meta">CPC · CCS · CRC · CIC credentialed coders</div></div>
+      <div class="step" data-n="04" data-name="QA audit"><h3>Second-level QA audit</h3><p>Senior auditors review a statistical sample of each batch, and 100% of charts for new coders and new specialties. Findings go straight into coder training.</p><div class="meta">Accuracy scored per coder, per specialty</div></div>
+      <div class="step" data-n="05" data-name="Delivery &amp; reporting"><h3>Delivery &amp; transparent reporting</h3><p>Coded charts return to your billing system on schedule, with dashboards for productivity, accuracy, DNFB, denials and documentation gaps by provider.</p><div class="meta">Daily status · weekly accuracy · monthly insights</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3D DASHBOARD ================= -->
+<section class="dash-sec" id="reporting">
+  <div class="wrap">
+    <div class="head" style="margin-bottom:40px">
+      <div class="rv"><span class="eyebrow">Transparent reporting</span><h2>See your revenue cycle <span class="serif">at a glance.</span></h2></div>
+      <p class="lede rv" data-d="1">Every client gets a live dashboard with the numbers that matter: clean-claim rate, days in AR, denials by reason and coder accuracy. No waiting for a month-end spreadsheet.</p>
+    </div>
+    <div class="dash-stage">
+      <div class="dash" id="dash" aria-label="Sample reporting dashboard">
+        <div class="dash-top"><div class="dots"><i></i><i></i><i></i></div><span>portal.crystalclearone.net · Revenue overview</span><span>Sample data</span></div>
+        <div class="dash-body">
+          <div class="dash-nav"><span class="on">Overview</span><span>Coding</span><span>Billing</span><span>Denials</span><span>AR aging</span><span>Audits</span><span>Reports</span></div>
+          <div class="dash-main">
+            <div class="kpis">
+              <div class="kpi"><small>Coding accuracy</small><b>98.5%</b><em>QA verified</em></div>
+              <div class="kpi"><small>Days in AR</small><b>34</b><em class="dn">▼ 6 days</em></div>
+              <div class="kpi"><small>Initial denial rate</small><b>1.8%</b><em class="dn">▼ 2.4 pts</em></div>
+              <div class="kpi"><small>Charts coded</small><b>12,480</b><em>this month</em></div>
+            </div>
+            <div class="dash-row">
+              <div class="panel"><h4>Coding accuracy, last 6 months</h4>
+                <svg viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true">
+                  <defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1BB3B0" stop-opacity=".35"/><stop offset="1" stop-color="#1BB3B0" stop-opacity="0"/></linearGradient></defs>
+                  <g stroke="#DCE6EC" stroke-width="1"><path d="M0 30H400M0 70H400M0 110H400"/></g>
+                  <path d="M0 110 L80 96 L160 88 L240 70 L320 52 L400 40 L400 150 L0 150Z" fill="url(#area)"/>
+                  <path d="M0 110 L80 96 L160 88 L240 70 L320 52 L400 40" fill="none" stroke="#0F8B8D" stroke-width="3" stroke-linejoin="round"/>
+                  <circle cx="400" cy="40" r="5" fill="#0F8B8D"/>
+                </svg>
+              </div>
+              <div class="panel"><h4>Denials by reason</h4>
+                <div class="donut-wrap">
+                  <svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="15.9" fill="none" stroke="#E7F4F4" stroke-width="6"/>
+                    <circle cx="21" cy="21" r="15.9" fill="none" stroke="#0A2D4D" stroke-width="6" stroke-dasharray="38 62" stroke-dashoffset="25"/>
+                    <circle cx="21" cy="21" r="15.9" fill="none" stroke="#0F8B8D" stroke-width="6" stroke-dasharray="27 73" stroke-dashoffset="-13"/>
+                    <circle cx="21" cy="21" r="15.9" fill="none" stroke="#1BB3B0" stroke-width="6" stroke-dasharray="20 80" stroke-dashoffset="-40"/>
+                    <circle cx="21" cy="21" r="15.9" fill="none" stroke="#F2B544" stroke-width="6" stroke-dasharray="15 85" stroke-dashoffset="-60"/></svg>
+                  <div class="legend"><span><i style="background:#0A2D4D"></i>Missing info 38%</span><span><i style="background:#0F8B8D"></i>Bundling 27%</span><span><i style="background:#1BB3B0"></i>Dx mismatch 20%</span><span><i style="background:#F2B544"></i>Prior auth 15%</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="dash-note">Illustrative dashboard with sample data.</p>
+  </div>
+</section>
+
+<!-- ================= CODING DEMO ================= -->
+<section class="sec demo" id="demo">
+  <div class="wrap">
+    <div class="head">
+      <div class="rv"><span class="eyebrow">Coding in action</span><h2>See how our coders turn a note <span class="serif">into a clean claim.</span></h2></div>
+      <p class="lede rv" data-d="1">A certified coder reads the note, marks the clinical evidence, assigns each code and flags what the documentation is missing, before a QA auditor signs off.</p>
+    </div>
+    <div class="board rv-s" id="board">
+      <div class="note">
+        <div class="bar"><span>PROGRESS NOTE · OFFICE VISIT · SAMPLE</span><span id="dStatus">Waiting…</span></div>
+        <p class="note-text">62-year-old male, <span class="hl" data-s="5">established patient</span>, seen for follow-up of <span class="hl" data-s="1">type 2 diabetes mellitus with diabetic chronic kidney disease</span>. Latest eGFR 52, consistent with <span class="hl" data-s="2">CKD stage 3a</span>. History of <span class="hl" data-s="3">hypertension</span>, BP 142/88 today; lisinopril dose increased. Continues <span class="hl" data-s="4">insulin glargine</span> nightly; A1c 8.1%, up from 7.6%. Reviewed labs, adjusted two prescription medications, discussed renal referral. <span class="hl" data-s="5">Medical decision making: moderate.</span> <span class="hl warn" data-s="6">Diabetic retinopathy mentioned in history without status or laterality.</span></p>
+        <p class="disc">Sample note written for demonstration. Contains no real patient data.</p>
+      </div>
+      <div class="codes">
+        <h3><span>Assigned codes</span><span style="font-family:var(--font-mono);font-size:.74rem;color:#A9C2D3">ICD-10-CM · CPT®</span></h3>
+        <div class="clist">
+          <div class="ci" data-s="1"><code>E11.22</code><span>Type 2 DM with diabetic chronic kidney disease</span><em>HCC 37</em></div>
+          <div class="ci" data-s="2"><code>N18.31</code><span>Chronic kidney disease, stage 3a</span><em>HCC 329</em></div>
+          <div class="ci" data-s="3"><code>I12.9</code><span>Hypertensive CKD, stage 1–4 (HTN + CKD presumed linked)</span><em>Guideline</em></div>
+          <div class="ci" data-s="4"><code>Z79.4</code><span>Long-term (current) use of insulin</span><em>Status</em></div>
+          <div class="ci" data-s="5"><code>99214</code><span>Office visit, established patient, moderate MDM</span><em>E/M</em></div>
+          <div class="ci flag" data-s="6"><code>QUERY</code><span>Ask provider: retinopathy type, severity and eye</span><em>CDI</em></div>
+        </div>
+        <div class="cfoot"><span id="dMeta">0 of 6 findings</span><button class="replay" id="replay" type="button">Replay demo</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CODING COVERAGE RAIL ================= -->
+<section class="rail" id="coverage">
+  <div class="rail-pin" id="railPin">
+    <div class="rail-sticky">
+      <div class="wrap rail-head">
+        <div><span class="eyebrow">Coding coverage</span><h2>Every care setting, one accountable coding team.</h2></div>
+        <p>From the inpatient floor to the physician office, our certified coders cover facility and professional coding on your EHR, with support available 24×7.</p>
+      </div>
+      <div class="track" id="track">
+        <article class="aic accent"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6M12 7v4M10 9h4"/></svg></div><span class="n">01 / INPATIENT</span><h3>Inpatient facility coding</h3><p>Complete ICD-10-CM and ICD-10-PCS coding with DRG validation for acute-care stays.</p><ul><li>MS-DRG and APR-DRG assignment</li><li>POA indicators and CC/MCC capture</li><li>Physician queries for unclear records</li></ul></article>
+        <article class="aic"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M3 12h18"/><rect x="5" y="5" width="14" height="14" rx="3"/></svg></div><span class="n">02 / OUTPATIENT &amp; ED</span><h3>Outpatient &amp; emergency</h3><p>Emergency department, observation, same-day surgery and clinic visits coded for accurate facility payment.</p><ul><li>ED facility and pro-fee levels</li><li>Observation and APC coding</li><li>Same-day surgery</li></ul></article>
+        <article class="aic"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div><span class="n">03 / PROFESSIONAL FEE</span><h3>Physician &amp; E/M coding</h3><p>Professional services coded under E/M 2027 guidelines, with correct modifiers and NCCI checks.</p><ul><li>E/M leveling by MDM or time</li><li>Modifier and bundling review</li><li>Physician and NPP services</li></ul></article>
+        <article class="aic"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l5-5 4 4 8-8"/><path d="M14 8h6v6"/></svg></div><span class="n">04 / RISK ADJUSTMENT</span><h3>HCC risk adjustment</h3><p>Retrospective and prospective reviews under CMS-HCC V28, with every diagnosis supported by the record.</p><ul><li>MEAT-supported HCC capture</li><li>RAF impact reporting</li><li>RADV-ready documentation</li></ul></article>
+        <article class="aic"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.5 4.5l5 5L9 20H4v-5z"/></svg></div><span class="n">05 / SURGICAL</span><h3>Surgical &amp; interventional</h3><p>Operative and procedure reports for orthopedics, cardiology, general surgery and interventional radiology.</p><ul><li>Global periods and bundling</li><li>Cath lab and interventional procedures</li><li>Multiple-procedure rules</li></ul></article>
+        <article class="aic"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 15h3"/></svg></div><span class="n">06 / ANCILLARY</span><h3>Radiology, lab &amp; anesthesia</h3><p>High-volume ancillary coding with fast turnaround and consistent modifier use.</p><ul><li>Radiology -26 / -TC modifiers</li><li>Pathology and laboratory</li><li>Anesthesia base and time units</li></ul></article>
+      </div>
+      <div class="wrap"><div class="rbar"><i></i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHY ================= -->
+<section class="sec" id="why">
+  <div class="wrap">
+    <div class="head">
+      <div class="rv"><span class="eyebrow">Why choose us</span><h2>Why choose <span class="serif">Crystal Clear One.net?</span></h2></div>
+      <p class="lede rv" data-d="1">Certified coders, proven accuracy and round-the-clock support, with quality reported openly every month.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why rv"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c1-3.5 3.5-5.5 6.5-5.5s5.5 2 6.5 5.5M15 14.6c2.6-.3 5 1.4 6 4.4"/></svg></div><b>24×7 dedicated support</b><span>A named team and team lead who learn your practice, reachable around the clock.</span></div>
+      <div class="why rv" data-d="1"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 8 5-3 5 3-1.5-8"/></svg></div><b>98.5% coding accuracy</b><span>Specialty-matched coders and second-level audits on every batch.</span></div>
+      <div class="why rv" data-d="2"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><b>EHR/EMR compatibility</b><span>We work inside IMS, eClinicalWorks, Epic, Allscripts, MD Office Manager and Practice Fusion.</span></div>
+      <div class="why rv" data-d="3"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><b>Secure data handling</b><span>HIPAA-aligned controls, signed BAAs, encryption and least-privilege access.</span></div>
+      <div class="why rv" data-d="4"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></div><b>Transparent reporting</b><span>Accuracy, turnaround and denial trends shared openly, every month.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMPLIANCE ================= -->
+<section class="sec comp" id="compliance">
+  <div class="wrap comp-grid">
+    <div class="shield" id="shield" aria-hidden="true">
+      <canvas id="shieldCv"></canvas>
+      <div class="pulse"></div><div class="pulse p2"></div><div class="pulse p3"></div>
+      <div class="radar"></div>
+      <div class="core">
+        <svg width="104" height="104" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path class="sh-out" pathLength="100" d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path class="sh-chk" pathLength="100" d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+        <span class="core-label">PHI PROTECTED</span>
+      </div>
+      <span class="orb"><i></i>HIPAA</span><span class="orb"><i></i>BAA</span><span class="orb"><i></i>AES-256</span><span class="orb"><i></i>MFA</span><span class="orb"><i></i>Audit logs</span>
+      <div class="shield-status"><i></i><span id="shStatus">Encryption: AES-256 active</span></div>
+    </div>
+    <div>
+      <span class="eyebrow rv">Security &amp; compliance</span>
+      <h2 class="rv" data-d="1" style="margin-top:16px">Your patients' data, <span class="serif">protected at every step.</span></h2>
+      <div class="clist2">
+        <div class="citem rv-l"><span class="t">✓</span><div><b>HIPAA-compliant operations</b><span>Privacy and Security Rule safeguards, annual workforce training and a signed BAA with every client.</span></div></div>
+        <div class="citem rv-l" data-d="1"><span class="t">✓</span><div><b>Secure delivery center</b><span>Access-controlled floors, no personal devices, USB and printing disabled, monitored sessions.</span></div></div>
+        <div class="citem rv-l" data-d="2"><span class="t">✓</span><div><b>Encryption and least-privilege access</b><span>Data encrypted in transit and at rest, multi-factor authentication, role-based access and full audit trails.</span></div></div>
+        <div class="citem rv-l" data-d="3"><span class="t">✓</span><div><b>24×7 security monitoring</b><span>Systems and user access are monitored around the clock, with documented incident response procedures.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ENGAGEMENT ================= -->
+<section class="sec" id="engage">
+  <div class="wrap">
+    <div class="head">
+      <div class="rv"><span class="eyebrow">Engagement models</span><h2>Start small, <span class="serif">scale with confidence.</span></h2></div>
+      <p class="lede rv" data-d="1">Every partnership begins with a complimentary audit of 50 of your charts, so you see our accuracy on your own records before you commit.</p>
+    </div>
+    <div class="eng-grid">
+      <div class="plan rv"><span class="tag">Flexible</span><h3>Per chart / per claim</h3><p>Pay for what we process. Ideal for overflow, backlogs and seasonal volume.</p><ul><li>Pricing by specialty and chart type</li><li>Backlog clearance projects</li><li>No minimum term</li></ul><a href="#contact" class="btn btn-ghost">Discuss volumes</a></div>
+      <div class="plan pop rv" data-d="1"><span class="tag">Most chosen</span><h3>Dedicated team</h3><p>Full-time coders and billers who work as an extension of your team, on your hours.</p><ul><li>Named coders and team lead</li><li>Your EHR, your workflows</li><li>Monthly accuracy and productivity SLA</li></ul><a href="#contact" class="btn btn-teal">Build my team</a></div>
+      <div class="plan rv" data-d="2"><span class="tag">Advisory</span><h3>Audit &amp; consulting</h3><p>Independent audits, coder education and CDI programs that strengthen your in-house team.</p><ul><li>Pre-bill and retrospective audits</li><li>Provider documentation training</li><li>Risk adjustment readiness reviews</li></ul><a href="#contact" class="btn btn-ghost">Plan an audit</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GLOBAL ================= -->
+<section class="globe">
+  <div class="wrap">
+    <div style="text-align:center">
+      <span class="eyebrow rv">Two locations, one team</span>
+      <h2 class="rv" data-d="1" style="margin-top:16px">Working while you sleep, <span class="serif" style="color:#7FE3DE">ready when you wake.</span></h2>
+    </div>
+    <div class="loc-grid">
+      <div class="loc rv-l"><small>Client services</small><h3>United States</h3><p>Account management, onboarding and consultations, with 24×7 support for urgent requests.</p><div class="clock" id="clkUS">--:--<span>ET</span></div></div>
+      <svg class="link-line rv" viewBox="0 0 150 60" aria-hidden="true"><path d="M5 30 C 40 0, 110 60, 145 30" fill="none" stroke="#1BB3B0" stroke-width="2" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="0" to="-48" dur="2s" repeatCount="indefinite"/></path><circle cx="5" cy="30" r="5" fill="#1BB3B0"/><circle cx="145" cy="30" r="5" fill="#1BB3B0"/></svg>
+      <div class="loc rv-l" data-d="2"><small>Delivery operations</small><h3>India</h3><p>Certified coders, billers and QA auditors working 24×7, delivering overnight for your next business day.</p><div class="clock" id="clkIN">--:--<span>IST</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:50px"><span class="eyebrow rv">FAQ</span><h2 class="rv" data-d="1" style="margin-top:16px">Questions US providers ask us</h2></div>
+    <div class="faq">
+      <details class="rv"><summary>Do you sign a Business Associate Agreement?</summary><p>Yes. We sign a BAA before any access to protected health information, and our security controls are documented and available for your compliance team to review.</p></details>
+      <details class="rv"><summary>What coding accuracy do you guarantee?</summary><p>We maintain 98.5% coding accuracy, measured through second-level QA audits on every batch and reported to you each month by coder and specialty.</p></details>
+      <details class="rv"><summary>Do you offer 24×7 support?</summary><p>Yes. Our team is available 24×7, so urgent questions, backlogs and turnaround requests are handled on your schedule, including nights and weekends.</p></details>
+      <details class="rv"><summary>Which EHR systems do you work with?</summary><p>Our coders work directly inside your EHR through secure remote access that you control. We currently work with:</p><ul class="ehr-list"><li>IMS</li><li>eClinicalWorks</li><li>Epic</li><li>Allscripts</li><li>MD Office Manager</li><li>Practice Fusion</li></ul></details>
+      <details class="rv"><summary>How does the complimentary chart audit work?</summary><p>You share 50 charts under a BAA or in de-identified form. We code and audit them, then send a report on accuracy, missed revenue, denial risk and documentation gaps. There is no obligation.</p></details>
+      <details class="rv"><summary>How quickly can a team start?</summary><p>A pilot team can usually begin within two to three weeks of signing, once system access and specialty onboarding are complete.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact">
+  <div class="wrap cgrid">
+    <div>
+      <span class="eyebrow rv">Let's talk</span>
+      <h2 class="rv" data-d="1" style="margin-top:16px">Let's discuss your <span class="serif" style="color:#7FE3DE">practice needs.</span></h2>
+      <p class="rv" data-d="2" style="margin-top:18px">Request a complimentary revenue cycle consultation and a free 50-chart audit. Our team is available 24×7.</p>
+      <div class="cinfo rv" data-d="3">
+        <div><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></i><span>+1 (XXX) XXX-XXXX</span></div>
+        <div><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></i><span>info@crystalclearone.net</span></div>
+        <div><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></i><span>www.crystalclearone.net</span></div>
+        <div><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></i><span>United States (Client Services) · India (Delivery Operations)</span></div>
+      </div>
+    </div>
+    <form id="leadForm" class="rv" data-d="1" novalidate>
+      <h3>Book a consultation</h3>
+      <div class="r2">
+        <label for="f-name">Full name<input id="f-name" name="fullname" autocomplete="name" placeholder="Dr. Jane Smith" required></label>
+        <label for="f-org">Organization<input id="f-org" name="org" placeholder="Hospital, clinic or practice" required></label>
+      </div>
+      <div class="r2">
+        <label for="f-email">Work email<input id="f-email" name="email" type="email" autocomplete="email" placeholder="jane@practice.org" required></label>
+        <label for="f-phone">Phone (optional)<input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+1 555 000 0000"></label>
+      </div>
+      <label for="f-type">I'm interested in
+        <select id="f-type" name="type"><option>Free 50-chart coding audit</option><option>Medical coding</option><option>Medical billing &amp; AR</option><option>Denial management</option><option>Coding audits &amp; QA</option><option>End-to-end revenue cycle management</option></select>
+      </label>
+      <label for="f-msg">Tell us about your volume or project<textarea id="f-msg" name="message" rows="3" placeholder="e.g. 4,000 outpatient charts a month, orthopedics and radiology"></textarea></label>
+      <button class="btn btn-teal" type="submit" style="justify-content:center">Request my consultation <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <p class="fnote" id="fnote" role="status"></p>
+    </form>
+  </div>
+  <div class="waves" aria-hidden="true">
+    <svg class="back" viewBox="0 0 1440 240" preserveAspectRatio="none">
+      <path d="M0 150 C 300 60, 620 210, 960 120 S 1300 40, 1440 90 L1440 240 L0 240Z" fill="#1BB3B0" opacity=".3"/>
+    </svg>
+    <svg class="back" viewBox="0 0 1440 240" preserveAspectRatio="none">
+      <path d="M0 170 C 360 100, 700 230, 1040 150 S 1340 110, 1440 130 L1440 240 L0 240Z" fill="url(#contactWave)"/>
+      <defs><linearGradient id="contactWave" x1="0" x2="1"><stop offset="0" stop-color="#0F8B8D"/><stop offset="1" stop-color="#1BB3B0"/></linearGradient></defs>
+    </svg>
+    <svg viewBox="0 0 1440 240" preserveAspectRatio="none">
+      <path d="M0 205 C 400 150, 760 245, 1100 190 S 1360 175, 1440 185 L1440 240 L0 240Z" fill="#FFFFFF"/>
+    </svg>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a href="#top" class="brand"><svg width="62" height="31" aria-hidden="true"><use href="#cc1"/></svg><span class="brand-text"><b>CRYSTAL CLEAR</b><small>1.LLC</small></span></a>
+        <p class="tagline">Clarity. Innovation. Excellence.</p>
+        <div class="social" aria-label="Social media"><a href="#top" aria-label="LinkedIn">in</a><a href="#top" aria-label="Facebook">f</a><a href="#top" aria-label="Instagram">ig</a><a href="#top" aria-label="YouTube">▶</a><a href="#top" aria-label="X">X</a></div>
+      </div>
+      <div><h4>Services</h4><ul><li><a href="#services">Medical coding</a></li><li><a href="#services">Medical billing</a></li><li><a href="#services">Denial management</a></li><li><a href="#services">Accounts receivable</a></li><li><a href="#services">End-to-end RCM</a></li></ul></div>
+      <div><h4>EHR systems</h4><ul><li>IMS</li><li>eClinicalWorks</li><li>Epic</li><li>Allscripts</li><li>MD Office Manager</li><li>Practice Fusion</li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#process">Our process</a></li><li><a href="#compliance">Compliance</a></li><li><a href="#why">Why choose us</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <p>© 2026 Crystal Clear One.net LLC. CPT® is a registered trademark of the American Medical Association. Codes, claims and dashboard figures shown are illustrative samples.</p>
+      <p>Privacy Policy · Terms · HIPAA Notice</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.documentElement;
+  if('IntersectionObserver' in window && !reduce) root.classList.add('js');
+  const $ = s=>document.querySelector(s), $$ = s=>[...document.querySelectorAll(s)];
+
+  /* menu */
+  const nav=$('#nav'), bar=$('#progress'), mb=$('#menuBtn'), nl=$('#navLinks');
+  mb.addEventListener('click',()=>{const o=nl.classList.toggle('open');mb.setAttribute('aria-expanded',o);});
+  nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nl.classList.remove('open');mb.setAttribute('aria-expanded',false);}));
+  
+  /* reveal */
+  if(root.classList.contains('js')){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    $$('.rv,.rv-l,.rv-s').forEach(el=>io.observe(el));
+  }
+
+  /* counters */
+  if(!reduce && 'IntersectionObserver' in window){
+    const cio=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; cio.unobserve(e.target);
+      const el=e.target,end=+el.dataset.count,t0=performance.now();
+      const dec=+(el.dataset.dec||0);(function t(n){const k=Math.min(1,(n-t0)/1800);el.textContent=(end*(1-Math.pow(1-k,3))).toFixed(dec);if(k<1)requestAnimationFrame(t);})(t0);
+    }),{threshold:.6});
+    $$('[data-count]').forEach(c=>{c.textContent='0';cio.observe(c);});
+  }
+
+  /* split statement words */
+  const sc=$('#scrub');
+  sc.innerHTML = sc.textContent.trim().split(/\s+/).map(w=>{const hl=w.includes('*');return '<span class="w'+(hl?' hl':'')+'">'+w.replace(/\*/g,'')+'</span>';}).join(' ');
+  const words=$$('#scrub .w');
+
+  /* scroll engine */
+  const par=$$('[data-speed]'), xs=$$('[data-x]'), steps=$$('.step'), proc=$('#process'), procNow=$('#procNow'), bigN=$('#bigN');
+  const cards=$$('.scard'), dash=$('#dash'), railPin=$('#railPin'), track=$('#track');
+  let mx=0,my=0,tmx=0,tmy=0;
+  addEventListener('mousemove',e=>{tmx=e.clientX/innerWidth-.5;tmy=e.clientY/innerHeight-.5;});
+  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+  function frame(){
+    const vh=innerHeight, sy=scrollY, max=document.documentElement.scrollHeight-vh;
+    mx+=(tmx-mx)*.08; my+=(tmy-my)*.08;
+    bar.style.transform='scaleX('+(max>0?sy/max:0)+')';
+    nav.classList.toggle('scrolled',sy>40);
+    if(!reduce){
+      par.forEach(el=>{
+        const r=el.getBoundingClientRect(); if(r.bottom<-200||r.top>vh+200) return;
+        const s=+el.dataset.speed, m=+(el.dataset.mouse||0);
+        const c = el.dataset.par==='wave' || el.closest('.hero') ? sy : (r.top+r.height/2-vh/2);
+        el.style.transform='translate3d('+(m*mx).toFixed(1)+'px,'+(c*s+m*my).toFixed(1)+'px,0)';
+      });
+      xs.forEach(el=>{ const r=el.parentElement.getBoundingClientRect(); const c=r.top+r.height/2-vh/2; el.style.transform='translate3d('+(+el.dataset.x*-c*.35).toFixed(1)+'px,0,0)'; });
+      /* statement word scrub */
+      const sr=sc.getBoundingClientRect(); const sp=clamp((vh*.85-sr.top)/(sr.height+vh*.35),0,1);
+      const lit=Math.floor(sp*words.length*1.05); words.forEach((w,i)=>w.classList.toggle('on',i<lit));
+      /* stacking cards: shrink cards that are covered */
+      if(innerWidth>900) cards.forEach((c,i)=>{ const nx=cards[i+1]; if(!nx){c.style.transform='';return;}
+        const nr=nx.getBoundingClientRect(), cr=c.getBoundingClientRect(); const k=clamp(1-(nr.top-cr.top)/cr.height,0,1);
+        c.style.transform='scale('+(1-k*.06).toFixed(3)+')'; c.style.filter='brightness('+(1-k*.12).toFixed(3)+')'; });
+      /* 3D dashboard */
+      const dr=dash.getBoundingClientRect(); const dp=clamp((vh-dr.top)/(vh*.85),0,1);
+      dash.style.setProperty('--rx',(24-24*dp).toFixed(2)+'deg'); dash.style.setProperty('--sc',(.88+.12*dp).toFixed(3));
+    } else words.forEach(w=>w.classList.add('on'));
+    /* process */
+    const pr=proc.getBoundingClientRect(); const p=clamp((vh*.5-pr.top)/(pr.height-vh*.4),0,1);
+    proc.style.setProperty('--p',p.toFixed(3));
+    let idx=0; steps.forEach((s,i)=>{ if(s.getBoundingClientRect().top<vh*.55) idx=i; });
+    steps.forEach((s,i)=>s.classList.toggle('active',i===idx));
+    procNow.textContent='Step '+(idx+1)+' of '+steps.length+' · '+steps[idx].dataset.name; bigN.textContent='0'+(idx+1);
+    /* horizontal rail */
+    if(innerWidth>900 && !reduce){
+      const rr=railPin.getBoundingClientRect(); const rp=clamp(-rr.top/(railPin.offsetHeight-vh),0,1);
+      const mX=Math.max(0,track.scrollWidth-innerWidth+80);
+      track.style.transform='translate3d('+(-rp*mX).toFixed(1)+'px,0,0)'; railPin.style.setProperty('--rp',rp.toFixed(3));
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  /* hero particles */
+  const cv=$('#particles'), cx=cv.getContext('2d'); let P=[],W,H;
+  function size(){const d=Math.min(2,devicePixelRatio||1);W=cv.offsetWidth;H=cv.offsetHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+    P=Array.from({length:Math.round(W*H/20000)},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28,r:Math.random()*1.8+.8}));}
+  function draw(){cx.clearRect(0,0,W,H);
+    for(let i=0;i<P.length;i++){const a=P[i]; if(!reduce){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1;}
+      cx.fillStyle='rgba(127,227,222,.7)';cx.beginPath();cx.arc(a.x,a.y,a.r,0,7);cx.fill();
+      for(let j=i+1;j<P.length;j++){const b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<140){cx.strokeStyle='rgba(127,227,222,'+(.18*(1-d/140))+')';cx.lineWidth=1;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke();}}}
+    if(!reduce) requestAnimationFrame(draw);}
+  size();draw();addEventListener('resize',size);
+
+  /* mini ECG */
+  const ecg=$('#ecg'),ec=ecg.getContext('2d');let off=0;
+  function beat(x){const t=((x%75)+75)%75,b=26;if(t<20)return b;if(t<24)return b-3;if(t<28)return b+4;if(t<32)return b-22;if(t<36)return b+8;if(t<40)return b;if(t<50)return b-5*Math.sin((t-40)/10*Math.PI);return b;}
+  function ed(){ec.clearRect(0,0,150,40);ec.strokeStyle='#7FE3DE';ec.lineWidth=2;ec.beginPath();for(let x=0;x<=150;x+=1.5){const y=beat(x+off);x?ec.lineTo(x,y):ec.moveTo(x,y);}ec.stroke();if(!reduce){off+=1.2;requestAnimationFrame(ed);}}
+  ed();
+
+  /* coding demo */
+  const board=$('#board'),hls=$$('#board .hl'),cis=$$('#board .ci'),dS=$('#dStatus'),dM=$('#dMeta');let tm=[],ran=false;
+  function set(n){hls.forEach(h=>h.classList.toggle('on',+h.dataset.s<=n));cis.forEach(c=>c.classList.toggle('on',+c.dataset.s<=n));
+    dM.textContent=n+' of 6 findings · '+(n>=6?'1 provider query · ready for QA audit':'coding in progress');
+    dS.textContent=n>=6?'Coding complete':'Coder reviewing… '+Math.round(n/6*100)+'%';}
+  function run(){tm.forEach(clearTimeout);tm=[];set(0);for(let i=1;i<=6;i++)tm.push(setTimeout(()=>set(i),reduce?0:i*900));}
+  $('#replay').addEventListener('click',run);
+  if('IntersectionObserver' in window){new IntersectionObserver(es=>{if(es[0].isIntersecting&&!ran){ran=true;run();}},{threshold:.35}).observe(board);} else set(6);
+
+
+  /* compliance shield: 3D orbits, data packets, status ticker */
+  (function(){
+    const box=$('#shield'), cv=$('#shieldCv'), g=cv.getContext('2d'), orbs=$$('#shield .orb'); let S=0, pk=[], t0=performance.now();
+    const rings=[{rx:.47,ry:.17,rot:-.32,dir:1,sp:.00035},{rx:.43,ry:.14,rot:.42,dir:-1,sp:.00045}];
+    const plan=[[0,0],[0,2.1],[0,4.2],[1,1],[1,4.1]];
+    function sz(){const d=Math.min(2,devicePixelRatio||1);S=box.offsetWidth;cv.width=S*d;cv.height=S*d;g.setTransform(d,0,0,d,0,0);}
+    function pt(r,a){const c=S/2,x=Math.cos(a)*r.rx*S,y=Math.sin(a)*r.ry*S;return{x:c+x*Math.cos(r.rot)-y*Math.sin(r.rot),y:c+x*Math.sin(r.rot)+y*Math.cos(r.rot),z:Math.sin(a)};}
+    function spawn(){const a=Math.random()*6.283;return{a,r:.52,v:.0016+Math.random()*.0018,w:(Math.random()-.5)*.012};}
+    for(let i=0;i<26;i++){const p=spawn();p.r=.2+Math.random()*.32;pk.push(p);}
+    function tick(now){
+      const t=reduce?0:now-t0; g.clearRect(0,0,S,S);
+      rings.forEach(r=>{g.beginPath();for(let a=0;a<=6.3;a+=.05){const p=pt(r,a);a?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y);}g.strokeStyle='rgba(15,139,141,.28)';g.setLineDash([4,6]);g.lineWidth=1.2;g.stroke();g.setLineDash([]);});
+      pk.forEach(p=>{ if(!reduce){p.r-=p.v;p.a+=p.w;} const c=S/2,x=c+Math.cos(p.a)*p.r*S,y=c+Math.sin(p.a)*p.r*S;
+        const safe=p.r<.3; g.fillStyle=safe?'rgba(27,179,176,.95)':'rgba(120,145,165,.55)';
+        g.beginPath(); safe?g.rect(x-2.5,y-2.5,5,5):g.arc(x,y,2.2,0,7); g.fill();
+        if(safe){g.strokeStyle='rgba(27,179,176,.35)';g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(p.a)*10,y+Math.sin(p.a)*10);g.stroke();}
+        if(p.r<.2) Object.assign(p,spawn()); });
+      orbs.forEach((o,i)=>{const [ri,off]=plan[i],r=rings[ri],a=off+t*r.sp*r.dir,p=pt(r,a),k=.82+.22*(p.z+1)/2;
+        o.style.transform='translate('+(p.x-o.offsetWidth/2).toFixed(1)+'px,'+(p.y-o.offsetHeight/2).toFixed(1)+'px) scale('+k.toFixed(3)+')';
+        o.style.zIndex=p.z>0?6:4; o.style.opacity=p.z>0?1:.6; o.classList.toggle('lit',p.z>.8);});
+      if(!reduce) requestAnimationFrame(tick);
+    }
+    sz(); addEventListener('resize',sz); requestAnimationFrame(tick);
+    const msgs=['Encryption: AES-256 active','Access: MFA enforced','Audit logs: recording','BAA: signed and on file','HIPAA safeguards: verified','Monitoring: 24×7'];
+    let mi=0; const st=$('#shStatus');
+    if(!reduce) setInterval(()=>{st.style.opacity=0;setTimeout(()=>{mi=(mi+1)%msgs.length;st.textContent=msgs[mi];st.style.opacity=1;},300);},2400);
+  })();
+
+  /* clocks */
+  function clocks(){const o={hour:'2-digit',minute:'2-digit',hour12:true};
+    try{$('#clkUS').firstChild.nodeValue=new Intl.DateTimeFormat('en-US',{...o,timeZone:'America/New_York'}).format(new Date());
+        $('#clkIN').firstChild.nodeValue=new Intl.DateTimeFormat('en-US',{...o,timeZone:'Asia/Kolkata'}).format(new Date());}catch(e){}}
+  clocks(); setInterval(clocks,30000);
+
+  /* form */
+  $('#leadForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target,n=$('#fnote');
+    if(!f.checkValidity()){n.style.color='#B53B30';n.textContent='Please add your name, organization and a valid work email.';return;}
+    n.style.color='';n.textContent='Thank you, '+f.fullname.value.split(' ')[0]+'. This demo form is not connected yet, so nothing was sent. Please email info@crystalclearone.net.';});
+})();
+</script>
+</body>
+</html>
